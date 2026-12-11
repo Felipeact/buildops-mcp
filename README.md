@@ -33,9 +33,9 @@ from the docs are included so far; the rest are generated once the per-module Op
 Note: in-process rate limiting and the session map are per-instance; run behind an API gateway for multi-replica deployments.
 
 ## Tools
-301 tools generated from the official per-module OpenAPI specs (`scripts/generate_endpoints.py`):
-161 read, 127 write, 13 destructive. Writes/destructive are hidden unless `BUILDOPS_MCP_ENABLE_WRITES` /
-`BUILDOPS_MCP_ENABLE_DESTRUCTIVE` are true *and* the caller holds the matching scope. Because 161 read tools is a lot
+348 tools generated from the official per-module OpenAPI specs (`scripts/generate_endpoints.py`):
+175 read, 154 write, 19 destructive. Writes/destructive are hidden unless `BUILDOPS_MCP_ENABLE_WRITES` /
+`BUILDOPS_MCP_ENABLE_DESTRUCTIVE` are true *and* the caller holds the matching scope. Because 175 read tools is a lot
 of model context, set `BUILDOPS_MCP_ENABLED_MODULES='["service","master-data"]'` to expose only some modules.
 Not exposed on purpose: password-setting endpoints and the multipart import upload.
-Missing module (Inventory) will be added by re-running the generator once its spec exists.
+Re-run the generator whenever module specs change.

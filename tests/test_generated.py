@@ -24,7 +24,9 @@ def test_generated_specs_are_consistent():
         assert tmpl == wire, sp.name
         assert len({p.name for p in sp.params}) == len(sp.params), sp.name
         assert len(sp.name) <= 64
-    assert sum(sp.effective_risk is Risk.DESTRUCTIVE for sp in specs) == 13
+    assert {sp.name for sp in specs if sp.effective_risk is Risk.DESTRUCTIVE} == \
+        {sp.name for sp in specs if sp.method == "DELETE"}
+    assert sum(sp.method == "DELETE" for sp in specs) == 19
     assert all(sp.effective_risk is Risk.READ for sp in specs if sp.method == "GET")
 
 

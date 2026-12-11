@@ -1,0 +1,5031 @@
+[
+ {
+  "name": "buildops_get_inventory_issue_lines",
+  "module": "inventory",
+  "description": "Find InventoryIssueLines by inventory issue line id. (GET /v1/inventory-issue-lines/{inventoryIssueLineId}; inventory)",
+  "method": "GET",
+  "path": "/v1/inventory-issue-lines/{inventoryIssueLineId}",
+  "params": [
+   {
+    "name": "inventory_issue_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "inventoryIssueLineId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_warehouses",
+  "module": "inventory",
+  "description": "Get a warehouse List. (GET /v1/warehouses; inventory)",
+  "method": "GET",
+  "path": "/v1/warehouses",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_warehouses",
+  "module": "inventory",
+  "description": "Create a warehouse with required departmentId. (POST /v2/warehouses; inventory)",
+  "method": "POST",
+  "path": "/v2/warehouses",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "warehouse",
+     "truck"
+    ]
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "product_bundle_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productBundleId"
+   },
+   {
+    "name": "employee_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "employeeIds"
+   },
+   {
+    "name": "address",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_warehouses_get_by_warehouse_id_39538",
+  "module": "inventory",
+  "description": "Get a warehouse by id for public api. (GET /v2/warehouses/{warehouseId}; inventory)",
+  "method": "GET",
+  "path": "/v2/warehouses/{warehouseId}",
+  "params": [
+   {
+    "name": "warehouse_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "warehouseId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_warehouses_patch_by_warehouse_id_83164",
+  "module": "inventory",
+  "description": "Update a warehouse with required departmentId. (PATCH /v2/warehouses/{warehouseId}; inventory)",
+  "method": "PATCH",
+  "path": "/v2/warehouses/{warehouseId}",
+  "params": [
+   {
+    "name": "warehouse_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "warehouseId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "warehouse",
+     "truck"
+    ]
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "employee_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "employeeIds"
+   },
+   {
+    "name": "address",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_inventory_adjustment_lines",
+  "module": "inventory",
+  "description": "Find InventoryAdjustmentLine by id. (GET /v1/inventory-adjustment-lines/{inventoryAdjustmentLineId}; inventory)",
+  "method": "GET",
+  "path": "/v1/inventory-adjustment-lines/{inventoryAdjustmentLineId}",
+  "params": [
+   {
+    "name": "inventory_adjustment_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "inventoryAdjustmentLineId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_purchase_orders",
+  "module": "inventory",
+  "description": "Update a purchase order or subcontract. (PATCH /v2/purchase-orders/{purchaseOrderId}; inventory)",
+  "method": "PATCH",
+  "path": "/v2/purchase-orders/{purchaseOrderId}",
+  "params": [
+   {
+    "name": "purchase_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "issued_by",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "issuedBy"
+   },
+   {
+    "name": "visit_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "visitId"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_ref_id_of_class",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefIdOfClass"
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "address_line2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine2"
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "assigned_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assignedToId"
+   },
+   {
+    "name": "associated_quotes",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "associatedQuotes"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "custom_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customIdentifier"
+   },
+   {
+    "name": "date_of_purchase",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "dateOfPurchase"
+   },
+   {
+    "name": "posting_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "postingDate"
+   },
+   {
+    "name": "default_warehouse_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultWarehouseId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "direct_payer_sales_tax",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "directPayerSalesTax"
+   },
+   {
+    "name": "expected_by_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "expectedByDate"
+   },
+   {
+    "name": "freight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_field_order",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isFieldOrder"
+   },
+   {
+    "name": "is_po_address_enhancements",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isPoAddressEnhancements"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "parent_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "parentId"
+   },
+   {
+    "name": "po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "poNumber"
+   },
+   {
+    "name": "po_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "poTypeId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "required_by_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "requiredByDate"
+   },
+   {
+    "name": "scanned_documents",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "scannedDocuments"
+   },
+   {
+    "name": "ship_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipTo"
+   },
+   {
+    "name": "ship_to_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToName"
+   },
+   {
+    "name": "ship_to_employee_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToEmployeeId"
+   },
+   {
+    "name": "ship_to_instructions",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToInstructions"
+   },
+   {
+    "name": "ship_to_name_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToNameType"
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Draft",
+     "Requested",
+     "Ordered",
+     "Partially Fulfilled",
+     "Fulfilled",
+     "Unfulfilled",
+     "Void",
+     "Closed"
+    ]
+   },
+   {
+    "name": "sync_log",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "syncLog"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "total_amount_pre_tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalAmountPreTax"
+   },
+   {
+    "name": "total_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalCost"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "vendor_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorLocationId"
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "purchase_order_tags",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderTags"
+   },
+   {
+    "name": "department_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentName"
+   },
+   {
+    "name": "vendor_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorName"
+   },
+   {
+    "name": "effective_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveDate"
+   },
+   {
+    "name": "completion_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "completionDate"
+   },
+   {
+    "name": "is_retainage_applicable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageApplicable"
+   },
+   {
+    "name": "default_retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "defaultRetainagePercent"
+   },
+   {
+    "name": "apply_default_retainage_to_lines",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "applyDefaultRetainageToLines"
+   },
+   {
+    "name": "original_total_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "originalTotalAmount"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "template_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "templateId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_purchase_orders_get_by_purchase_order_58704",
+  "module": "inventory",
+  "description": "Find a purchase order or subcontract by id. (GET /v2/purchase-orders/{purchaseOrderId}; inventory)",
+  "method": "GET",
+  "path": "/v2/purchase-orders/{purchaseOrderId}",
+  "params": [
+   {
+    "name": "purchase_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_purchase_order_lines",
+  "module": "inventory",
+  "description": "Create multiple purchase order lines. (POST /v1/purchase-order-lines; inventory)",
+  "method": "POST",
+  "path": "/v1/purchase-order-lines",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: {\"amount\": \"number\", \"departmentId\": \"string\", \"description\": \"string\", \"equipmentId\": \"string\", \"lineNumber\": \"number\", \"productId*\": \"string\", \"jobId\": \"string\", \"jobCostTypeId\": \"string\", \"costCodeId\": \"string\", \"projectId\": \"string\", \"projectCostCodeId\": \"string\", \"projectCostType\": \"string\", \"p"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_purchase_order_lines",
+  "module": "inventory",
+  "description": "Find a purchase order line by id. (GET /v1/purchase-order-lines/{purchaseOrderLineId}; inventory)",
+  "method": "GET",
+  "path": "/v1/purchase-order-lines/{purchaseOrderLineId}",
+  "params": [
+   {
+    "name": "purchase_order_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderLineId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_delete_purchase_order_lines",
+  "module": "inventory",
+  "description": "Delete a purchase order line by id. (DELETE /v1/purchase-order-lines/{purchaseOrderLineId}; inventory)",
+  "method": "DELETE",
+  "path": "/v1/purchase-order-lines/{purchaseOrderLineId}",
+  "params": [
+   {
+    "name": "purchase_order_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderLineId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_update_purchase_order_lines",
+  "module": "inventory",
+  "description": "Update a purchase order line by id. (PATCH /v2/purchase-order-lines/{purchaseOrderLineId}; inventory)",
+  "method": "PATCH",
+  "path": "/v2/purchase-order-lines/{purchaseOrderLineId}",
+  "params": [
+   {
+    "name": "purchase_order_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderLineId"
+   },
+   {
+    "name": "line_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Inventory",
+     "ItemNonInventory"
+    ],
+    "api_name": "lineType"
+   },
+   {
+    "name": "project_phase_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectPhaseId"
+   },
+   {
+    "name": "project_cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostCodeId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "billing_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "NotInvoiced",
+     "Billed",
+     "DoNotInvoice"
+    ],
+    "api_name": "billingStatus"
+   },
+   {
+    "name": "markup",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "include_in_invoice",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includeInInvoice"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Draft",
+     "Ordered",
+     "Partially Fulfilled",
+     "Fulfilled",
+     "Cancelled",
+     "Void",
+     "Requested",
+     "Unfulfilled"
+    ]
+   },
+   {
+    "name": "quantity_fulfilled",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "quantityFulfilled"
+   },
+   {
+    "name": "line_number",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "lineNumber"
+   },
+   {
+    "name": "parent_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "parentId"
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "item_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "itemName"
+   },
+   {
+    "name": "equipment_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentId"
+   },
+   {
+    "name": "equipment_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentName"
+   },
+   {
+    "name": "unit_of_measure",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "unitOfMeasure"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "department_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentName"
+   },
+   {
+    "name": "project_cost_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostType"
+   },
+   {
+    "name": "jc_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jcCostTypeId"
+   },
+   {
+    "name": "jc_phase_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jcPhaseId"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "provider_tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "providerTaxCodeId"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "work_taxability_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "workTaxabilityTypeId"
+   },
+   {
+    "name": "invoice_quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceQuantity"
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "job_closeout_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCloseoutDescription"
+   },
+   {
+    "name": "retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainagePercent"
+   },
+   {
+    "name": "retainage_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainageAmount"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_purchase_order_receipt_lines",
+  "module": "inventory",
+  "description": "Delete a purchase order receipt line by id. (DELETE /v1/purchase-order-receipt-lines/{purchaseOrderReceiptLineId}; inventory)",
+  "method": "DELETE",
+  "path": "/v1/purchase-order-receipt-lines/{purchaseOrderReceiptLineId}",
+  "params": [
+   {
+    "name": "purchase_order_receipt_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptLineId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_get_bill_lines",
+  "module": "inventory",
+  "description": "Find a bill line by id. (GET /v1/bill-lines/{billLineId}; inventory)",
+  "method": "GET",
+  "path": "/v1/bill-lines/{billLineId}",
+  "params": [
+   {
+    "name": "bill_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billLineId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_bill_lines",
+  "module": "inventory",
+  "description": "Update a bill line by id. (PATCH /v1/bill-lines/{billLineId}; inventory)",
+  "method": "PATCH",
+  "path": "/v1/bill-lines/{billLineId}",
+  "params": [
+   {
+    "name": "bill_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billLineId"
+   },
+   {
+    "name": "reset_bill_sync_status_if_three_way_matching",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "resetBillSyncStatusIfThreeWayMatching"
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_amount_keyed",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isAmountKeyed"
+   },
+   {
+    "name": "markup",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_closeout_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "jobCloseoutTaxable"
+   },
+   {
+    "name": "billing_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "NotInvoiced",
+     "Billed",
+     "DoNotInvoice"
+    ],
+    "api_name": "billingStatus"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "accounting_system_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingSystemLineId"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "provider_tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "providerTaxCodeId"
+   },
+   {
+    "name": "work_taxability_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "workTaxabilityTypeId"
+   },
+   {
+    "name": "item_gl_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "itemGlGroupId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "project_phase_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectPhaseId"
+   },
+   {
+    "name": "project_cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostCodeId"
+   },
+   {
+    "name": "project_cost_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostType"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "equipment_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "invoice_quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceQuantity"
+   },
+   {
+    "name": "retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainagePercent"
+   },
+   {
+    "name": "retainage_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainageAmount"
+   },
+   {
+    "name": "job_closeout_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCloseoutDescription"
+   },
+   {
+    "name": "purchase_order_receipt_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderReceiptLineId"
+   },
+   {
+    "name": "purchase_order_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderLineId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_bill_lines",
+  "module": "inventory",
+  "description": "Delete a bill line by id. (DELETE /v1/bill-lines/{billLineId}; inventory)",
+  "method": "DELETE",
+  "path": "/v1/bill-lines/{billLineId}",
+  "params": [
+   {
+    "name": "bill_line_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billLineId"
+   },
+   {
+    "name": "reset_bill_sync_status_if_three_way_matching",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "resetBillSyncStatusIfThreeWayMatching"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_create_public_vendors_bulk",
+  "module": "inventory",
+  "description": "Bulk create vendors (RFC partial-success). (POST /public/v1/vendors/bulk; inventory)",
+  "method": "POST",
+  "path": "/public/v1/vendors/bulk",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_public_vendors_bulk",
+  "module": "inventory",
+  "description": "Bulk update vendors (RFC partial-success). (PATCH /public/v1/vendors/bulk; inventory)",
+  "method": "PATCH",
+  "path": "/public/v1/vendors/bulk",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_work_taxability_types",
+  "module": "inventory",
+  "description": "Get Work Taxability Type by id. (GET /v1/work-taxability-types/{id}; inventory)",
+  "method": "GET",
+  "path": "/v1/work-taxability-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_products",
+  "module": "inventory",
+  "description": "Patch a product. (PATCH /v2/products/{productId}; inventory)",
+  "method": "PATCH",
+  "path": "/v2/products/{productId}",
+  "params": [
+   {
+    "name": "product_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "category",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sub_category",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "subCategory"
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "markup_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "markupValue"
+   },
+   {
+    "name": "markup_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Fixed",
+     "Percentage"
+    ],
+    "api_name": "markupType"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "imageUrl"
+   },
+   {
+    "name": "sku",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_generic",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isGeneric"
+   },
+   {
+    "name": "is_refrigerant",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRefrigerant"
+   },
+   {
+    "name": "include_in_bulk_po",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includeInBulkPO"
+   },
+   {
+    "name": "preferred_vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "preferredVendorId"
+   },
+   {
+    "name": "currency",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_of_measure_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "unitOfMeasureId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "item_gl_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "itemGlGroupId"
+   },
+   {
+    "name": "product_category_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productCategoryId"
+   },
+   {
+    "name": "product_manufacturer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productManufacturerId"
+   },
+   {
+    "name": "product_manufacturer_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productManufacturerNumber"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "tax_category_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCategoryId"
+   },
+   {
+    "name": "provider_tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "providerTaxCodeId"
+   },
+   {
+    "name": "warranty_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "warrantyType"
+   },
+   {
+    "name": "warranty_provided_by",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "warrantyProvidedBy"
+   },
+   {
+    "name": "default_fee_on_time_and_material_jobs",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnTimeAndMaterialJobs"
+   },
+   {
+    "name": "default_fee_on_quotes",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnQuotes"
+   },
+   {
+    "name": "default_fee_on_time_and_material_job_visits",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnTimeAndMaterialJobVisits"
+   },
+   {
+    "name": "gl_income_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glIncomeAccountRefId"
+   },
+   {
+    "name": "gl_expense_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glExpenseAccountRefId"
+   },
+   {
+    "name": "gl_asset_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAssetAccountRefId"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Syncing",
+     "InSync",
+     "SyncFailed",
+     "Bypassed"
+    ],
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "product_attribute_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productAttributeId"
+   },
+   {
+    "name": "product_vendors",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "productVendors"
+   },
+   {
+    "name": "departments",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "work_taxability_type_product_provider_codes",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "workTaxabilityTypeProductProviderCodes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_products",
+  "module": "inventory",
+  "description": "Get a product by ID. (GET /v2/products/{productId}; inventory)",
+  "method": "GET",
+  "path": "/v2/products/{productId}",
+  "params": [
+   {
+    "name": "product_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_products",
+  "module": "inventory",
+  "description": "Create a product. (POST /v2/products; inventory)",
+  "method": "POST",
+  "path": "/v2/products",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "category",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sub_category",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "subCategory"
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "markup_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "markupValue"
+   },
+   {
+    "name": "markup_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Fixed",
+     "Percentage"
+    ],
+    "api_name": "markupType"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "imageUrl"
+   },
+   {
+    "name": "sku",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_generic",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isGeneric"
+   },
+   {
+    "name": "is_refrigerant",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRefrigerant"
+   },
+   {
+    "name": "include_in_bulk_po",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includeInBulkPO"
+   },
+   {
+    "name": "preferred_vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "preferredVendorId"
+   },
+   {
+    "name": "valuation_method",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "valuationMethod"
+   },
+   {
+    "name": "currency",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_of_measure_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "unitOfMeasureId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "item_gl_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "itemGlGroupId"
+   },
+   {
+    "name": "product_category_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productCategoryId"
+   },
+   {
+    "name": "product_manufacturer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productManufacturerId"
+   },
+   {
+    "name": "product_manufacturer_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productManufacturerNumber"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "tax_category_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCategoryId"
+   },
+   {
+    "name": "provider_tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "providerTaxCodeId"
+   },
+   {
+    "name": "warranty_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "warrantyType"
+   },
+   {
+    "name": "warranty_provided_by",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "warrantyProvidedBy"
+   },
+   {
+    "name": "default_fee_on_time_and_material_jobs",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnTimeAndMaterialJobs"
+   },
+   {
+    "name": "default_fee_on_quotes",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnQuotes"
+   },
+   {
+    "name": "default_fee_on_time_and_material_job_visits",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "defaultFeeOnTimeAndMaterialJobVisits"
+   },
+   {
+    "name": "gl_income_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glIncomeAccountRefId"
+   },
+   {
+    "name": "gl_expense_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glExpenseAccountRefId"
+   },
+   {
+    "name": "gl_asset_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAssetAccountRefId"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Syncing",
+     "InSync",
+     "SyncFailed",
+     "Bypassed"
+    ],
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "product_attribute_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productAttributeId"
+   },
+   {
+    "name": "product_vendors",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "productVendors"
+   },
+   {
+    "name": "departments",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "work_taxability_type_product_provider_codes",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "workTaxabilityTypeProductProviderCodes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_warehouses_get_by_warehouse_id_42186",
+  "module": "inventory",
+  "description": "Get a warehouse by id for public api. (GET /v1/warehouses/{warehouseId}; inventory)",
+  "method": "GET",
+  "path": "/v1/warehouses/{warehouseId}",
+  "params": [
+   {
+    "name": "warehouse_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "warehouseId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_warehouses_patch_by_warehouse_id_01124",
+  "module": "inventory",
+  "description": "Update a warehouse with required departmentId. (PATCH /v1/warehouses/{warehouseId}; inventory)",
+  "method": "PATCH",
+  "path": "/v1/warehouses/{warehouseId}",
+  "params": [
+   {
+    "name": "warehouse_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "warehouseId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "warehouse",
+     "truck"
+    ]
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "employee_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "employeeIds"
+   },
+   {
+    "name": "address",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_purchase_orders",
+  "module": "inventory",
+  "description": "Create a purchase order or subcontract. (POST /v2/purchase-orders; inventory)",
+  "method": "POST",
+  "path": "/v2/purchase-orders",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "address_line2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine2"
+   },
+   {
+    "name": "assigned_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assignedToId"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "custom_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customIdentifier"
+   },
+   {
+    "name": "date_added",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "dateAdded"
+   },
+   {
+    "name": "date_of_purchase",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "dateOfPurchase"
+   },
+   {
+    "name": "posting_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "postingDate"
+   },
+   {
+    "name": "default_warehouse_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultWarehouseId"
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "direct_payer_sales_tax",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "directPayerSalesTax"
+   },
+   {
+    "name": "is_field_order",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isFieldOrder"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "po_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "poTypeId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "visit_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "visitId"
+   },
+   {
+    "name": "required_by_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "requiredByDate"
+   },
+   {
+    "name": "ship_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Job Site",
+     "Warehouse",
+     "Vendor Pickup",
+     "Vendor Location",
+     "Manually Enter Address"
+    ],
+    "api_name": "shipTo"
+   },
+   {
+    "name": "ship_to_employee_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToEmployeeId"
+   },
+   {
+    "name": "ship_to_instructions",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToInstructions"
+   },
+   {
+    "name": "ship_to_name_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToNameType"
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "vendor_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorLocationId"
+   },
+   {
+    "name": "vendor_contact_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorContactId"
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "purchase_order_lines",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderLines"
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Standard",
+     "Subcontract",
+     "Drop-Ship"
+    ]
+   },
+   {
+    "name": "effective_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveDate"
+   },
+   {
+    "name": "completion_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "completionDate"
+   },
+   {
+    "name": "is_retainage_applicable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageApplicable"
+   },
+   {
+    "name": "default_retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "defaultRetainagePercent"
+   },
+   {
+    "name": "original_total_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "originalTotalAmount"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "template_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "templateId"
+   },
+   {
+    "name": "purchase_order_tags",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderTags"
+   },
+   {
+    "name": "subcontract_subcontract_tags",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractSubcontractTags"
+   },
+   {
+    "name": "tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "total_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalCost"
+   },
+   {
+    "name": "total_amount_pre_tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalAmountPreTax"
+   },
+   {
+    "name": "freight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "ship_to_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipToName"
+   },
+   {
+    "name": "expected_by_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "expectedByDate"
+   },
+   {
+    "name": "department_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentName"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_purchase_orders_void",
+  "module": "inventory",
+  "description": "Void a purchase order or subcontract. (POST /v2/purchase-orders/{purchaseOrderId}/void; inventory)",
+  "method": "POST",
+  "path": "/v2/purchase-orders/{purchaseOrderId}/void",
+  "params": [
+   {
+    "name": "purchase_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   },
+   {
+    "name": "void_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "voidDate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_purchase_orders_export",
+  "module": "inventory",
+  "description": "Queue a purchase order for export to the accounting system. (POST /v2/purchase-orders/{purchaseOrderId}/export; inventory)",
+  "method": "POST",
+  "path": "/v2/purchase-orders/{purchaseOrderId}/export",
+  "params": [
+   {
+    "name": "purchase_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_purchase_order_receipts",
+  "module": "inventory",
+  "description": "Find a purchase order receipt by id. (GET /v2/purchase-order-receipts/{purchaseOrderReceiptId}; inventory)",
+  "method": "GET",
+  "path": "/v2/purchase-order-receipts/{purchaseOrderReceiptId}",
+  "params": [
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_delete_purchase_order_receipts",
+  "module": "inventory",
+  "description": "Delete Purchase Order Receipt by ID. (DELETE /v2/purchase-order-receipts/{purchaseOrderReceiptId}; inventory)",
+  "method": "DELETE",
+  "path": "/v2/purchase-order-receipts/{purchaseOrderReceiptId}",
+  "params": [
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_create_purchase_order_receipts_bypass",
+  "module": "inventory",
+  "description": "Bypass a purchase order receipt by id. (POST /v2/purchase-order-receipts/{purchaseOrderReceiptId}/bypass; inventory)",
+  "method": "POST",
+  "path": "/v2/purchase-order-receipts/{purchaseOrderReceiptId}/bypass",
+  "params": [
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_purchase_order_receipts_post",
+  "module": "inventory",
+  "description": "Post a purchase order receipt by id. (PUT /v2/purchase-order-receipts/{purchaseOrderReceiptId}/post; inventory)",
+  "method": "PUT",
+  "path": "/v2/purchase-order-receipts/{purchaseOrderReceiptId}/post",
+  "params": [
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_purchase_order_receipts_export",
+  "module": "inventory",
+  "description": "Export a purchase order receipt by id. (PUT /v2/purchase-order-receipts/{purchaseOrderReceiptId}/export; inventory)",
+  "method": "PUT",
+  "path": "/v2/purchase-order-receipts/{purchaseOrderReceiptId}/export",
+  "params": [
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_purchase_order_receipts",
+  "module": "inventory",
+  "description": "Create a purchase order receipt. (POST /v2/purchase-order-receipts; inventory)",
+  "method": "POST",
+  "path": "/v2/purchase-order-receipts",
+  "params": [
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "purchase_order_receipt_lines",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderReceiptLines"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "parent_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "vendor_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorLocationId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Draft",
+     "Pending",
+     "Posted",
+     "Exported",
+     "Bypassed",
+     "Closed",
+     "Void"
+    ]
+   },
+   {
+    "name": "freight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "receipt_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "receiptNumber"
+   },
+   {
+    "name": "tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "issued_by",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "issuedBy"
+   },
+   {
+    "name": "posting_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "postingDate"
+   },
+   {
+    "name": "invoice_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceAmount"
+   },
+   {
+    "name": "approval_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Unreviewed",
+     "Approved",
+     "Review Needed",
+     "Rejected"
+    ],
+    "api_name": "approvalStatus"
+   },
+   {
+    "name": "approval_note_date_time",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteDateTime"
+   },
+   {
+    "name": "approval_note_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteById"
+   },
+   {
+    "name": "vendor_document_attachment_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentAttachmentId"
+   },
+   {
+    "name": "default_warehouse_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultWarehouseId"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "created_by",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "createdBy"
+   },
+   {
+    "name": "last_updated_by",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "lastUpdatedBy"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Syncing",
+     "InSync",
+     "SyncFailed",
+     "Bypassed"
+    ],
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "intacct_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "intacctLocationId"
+   },
+   {
+    "name": "assigned_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assignedToId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_bills",
+  "module": "inventory",
+  "description": "Find a bill by id. (GET /v2/bills/{billId}; inventory)",
+  "method": "GET",
+  "path": "/v2/bills/{billId}",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_bills",
+  "module": "inventory",
+  "description": "Update a Bill. (PATCH /v2/bills/{billId}; inventory)",
+  "method": "PATCH",
+  "path": "/v2/bills/{billId}",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "purchase_order_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   },
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "vendor_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorLocationId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "issued_by",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "issuedBy"
+   },
+   {
+    "name": "posting_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "postingDate"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "total_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalCost"
+   },
+   {
+    "name": "invoiced_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoicedStatus"
+   },
+   {
+    "name": "approval_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalStatus"
+   },
+   {
+    "name": "approval_note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNote"
+   },
+   {
+    "name": "approval_note_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteById"
+   },
+   {
+    "name": "approval_note_date_time",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteDateTime"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "assigned_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assignedToId"
+   },
+   {
+    "name": "equipment_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentId"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Exported",
+     "Pending",
+     "Posted",
+     "Void",
+     "Closed",
+     "Draft",
+     "Bypassed"
+    ]
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Syncing",
+     "InSync",
+     "SyncFailed",
+     "Bypassed"
+    ],
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "amount_due",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountDue"
+   },
+   {
+    "name": "bill_lines",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "billLines"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_bills",
+  "module": "inventory",
+  "description": "Delete a bill by id. (DELETE /v2/bills/{billId}; inventory)",
+  "method": "DELETE",
+  "path": "/v2/bills/{billId}",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_create_bills",
+  "module": "inventory",
+  "description": "Create a bill. (POST /v2/bills; inventory)",
+  "method": "POST",
+  "path": "/v2/bills",
+  "params": [
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "freight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "purchase_order_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   },
+   {
+    "name": "purchase_order_receipt_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderReceiptId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "vendor_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorLocationId"
+   },
+   {
+    "name": "vendor_contact_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorContactId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "issued_by",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "issuedBy"
+   },
+   {
+    "name": "posting_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "postingDate"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "assigned_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assignedToId"
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "is_imported",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isImported"
+   },
+   {
+    "name": "capture_mode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "shadow",
+     "live"
+    ],
+    "api_name": "captureMode"
+   },
+   {
+    "name": "is_standalone",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isStandalone"
+   },
+   {
+    "name": "total",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "tax",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "total_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalCost"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "bill_lines",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "billLines"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Exported",
+     "Pending",
+     "Posted",
+     "Void",
+     "Closed",
+     "Draft",
+     "Bypassed"
+    ]
+   },
+   {
+    "name": "created_by_employee_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "createdByEmployeeId"
+   },
+   {
+    "name": "is_created_from_mobile",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isCreatedFromMobile"
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "amount_due",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountDue"
+   },
+   {
+    "name": "is_retainage_applicable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageApplicable"
+   },
+   {
+    "name": "is_retainage_bill",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageBill"
+   },
+   {
+    "name": "default_retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "defaultRetainagePercent"
+   },
+   {
+    "name": "total_retainage_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalRetainageAmount"
+   },
+   {
+    "name": "retainage_amount_unbilled",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainageAmountUnbilled"
+   },
+   {
+    "name": "parent_bill_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "parentBillId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_bills_void",
+  "module": "inventory",
+  "description": "Void a bill. (POST /v2/bills/{billId}/void; inventory)",
+  "method": "POST",
+  "path": "/v2/bills/{billId}/void",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_bills_export",
+  "module": "inventory",
+  "description": "Mark Bill to be exported. (PUT /v2/bills/{billId}/export; inventory)",
+  "method": "PUT",
+  "path": "/v2/bills/{billId}/export",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_bills_post",
+  "module": "inventory",
+  "description": "Mark Bill as posted. (PUT /v2/bills/{billId}/post; inventory)",
+  "method": "PUT",
+  "path": "/v2/bills/{billId}/post",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_bills_bypass",
+  "module": "inventory",
+  "description": "Bypass a bill. (POST /v2/bills/{billId}/bypass; inventory)",
+  "method": "POST",
+  "path": "/v2/bills/{billId}/bypass",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_bill_lines_bill",
+  "module": "inventory",
+  "description": "Create a bill line. (POST /v1/bill-lines/bill/{billId}; inventory)",
+  "method": "POST",
+  "path": "/v1/bill-lines/bill/{billId}",
+  "params": [
+   {
+    "name": "bill_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billId"
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "line_number",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "lineNumber"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_amount_keyed",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isAmountKeyed"
+   },
+   {
+    "name": "markup",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "tax_amount_overridden",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountOverridden"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "provider_tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "providerTaxCodeId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "unit_of_measure",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "unitOfMeasure"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "project_phase_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectPhaseId"
+   },
+   {
+    "name": "project_cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostCodeId"
+   },
+   {
+    "name": "project_cost_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectCostType"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "purchase_order_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderLineId"
+   },
+   {
+    "name": "purchase_order_receipt_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseOrderReceiptLineId"
+   },
+   {
+    "name": "equipment_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentId"
+   },
+   {
+    "name": "accounting_system_line_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingSystemLineId"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "work_taxability_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "workTaxabilityTypeId"
+   },
+   {
+    "name": "jc_phase_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jcPhaseId"
+   },
+   {
+    "name": "jc_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jcCostTypeId"
+   },
+   {
+    "name": "billing_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "NotInvoiced",
+     "Billed",
+     "DoNotInvoice"
+    ],
+    "api_name": "billingStatus"
+   },
+   {
+    "name": "retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainagePercent"
+   },
+   {
+    "name": "retainage_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "retainageAmount"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_vendors",
+  "module": "inventory",
+  "description": "Create a Vendor. (POST /v1/vendors; inventory)",
+  "method": "POST",
+  "path": "/v1/vendors",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Supplier",
+     "Subcontractor",
+     "SupplierAndSubcontractor"
+    ]
+   },
+   {
+    "name": "vendor_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorTypeId"
+   },
+   {
+    "name": "primary_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "primaryContact"
+   },
+   {
+    "name": "phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "fax",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "notes",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "address_line2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine2"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_ref_id_of_vendor_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefIdOfVendorType"
+   },
+   {
+    "name": "accounting_version",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingVersion"
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Syncing",
+     "InSync",
+     "SyncFailed",
+     "Bypassed"
+    ],
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "vendor_code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorCode"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "shipping_address",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "shippingAddress"
+   },
+   {
+    "name": "is_retainage_applicable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageApplicable"
+   },
+   {
+    "name": "default_retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "defaultRetainagePercent"
+   },
+   {
+    "name": "subcontractor_tag_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorTagIds"
+   },
+   {
+    "name": "subcontractor_service_zone_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorServiceZoneIds"
+   },
+   {
+    "name": "subcontractor_type_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorTypeIds"
+   },
+   {
+    "name": "default_location",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "defaultLocation"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_vendors",
+  "module": "inventory",
+  "description": "Find Vendors. (GET /v1/vendors; inventory)",
+  "method": "GET",
+  "path": "/v1/vendors",
+  "params": [
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_vendors",
+  "module": "inventory",
+  "description": "Patch a Vendor. (PATCH /v1/vendors/{vendorId}; inventory)",
+  "method": "PATCH",
+  "path": "/v1/vendors/{vendorId}",
+  "params": [
+   {
+    "name": "vendor_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Supplier",
+     "Subcontractor",
+     "SupplierAndSubcontractor"
+    ]
+   },
+   {
+    "name": "vendor_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorTypeId"
+   },
+   {
+    "name": "accounting_ref_id_of_vendor_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefIdOfVendorType"
+   },
+   {
+    "name": "primary_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "primaryContact"
+   },
+   {
+    "name": "phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "fax",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "notes",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "address_line2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine2"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "vendor_code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorCode"
+   },
+   {
+    "name": "tax_region_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRegionId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "shipping_address",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "shippingAddress"
+   },
+   {
+    "name": "is_retainage_applicable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRetainageApplicable"
+   },
+   {
+    "name": "default_retainage_percent",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "defaultRetainagePercent"
+   },
+   {
+    "name": "subcontractor_tag_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorTagIds"
+   },
+   {
+    "name": "subcontractor_service_zone_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorServiceZoneIds"
+   },
+   {
+    "name": "subcontractor_type_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "subcontractorTypeIds"
+   },
+   {
+    "name": "default_location",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "defaultLocation"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_vendors",
+  "module": "inventory",
+  "description": "Delete a Vendor by ID. (DELETE /v1/vendors/{vendorId}; inventory)",
+  "method": "DELETE",
+  "path": "/v1/vendors/{vendorId}",
+  "params": [
+   {
+    "name": "vendor_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "vendorId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_get_vendors",
+  "module": "inventory",
+  "description": "Find a Vendor by ID. (GET /v1/vendors/{vendorId}; inventory)",
+  "method": "GET",
+  "path": "/v1/vendors/{vendorId}",
+  "params": [
+   {
+    "name": "vendor_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "vendorId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

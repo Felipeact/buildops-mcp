@@ -651,7 +651,7 @@
   "risk": "write"
  },
  {
-  "name": "buildops_get_purchase_orders",
+  "name": "buildops_get_purchase_orders_get_by_purchase_order_07785",
   "module": "project-management",
   "description": "Get Purchase Order by ID. (GET /v1/purchase-orders/{purchaseOrderId}; project-management)",
   "method": "GET",
