@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     upstream_max_retries: int = 4
     upstream_rps: float = 5.0  # outbound requests/second to BuildOps (client-side limit)
 
+    # Expose only these API modules (empty = all). Keeps the tool list small for the model, e.g.
+    # BUILDOPS_MCP_ENABLED_MODULES='["general","service","master-data"]'
+    enabled_modules: list[str] = Field(default_factory=list)
+
     # --- Safety gates ---
     enable_writes: bool = False
     enable_destructive: bool = False

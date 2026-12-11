@@ -1,0 +1,1334 @@
+[
+ {
+  "name": "buildops_list_invoices",
+  "module": "accounting",
+  "description": "Get Invoices List. (GET /v1/invoices; accounting)",
+  "method": "GET",
+  "path": "/v1/invoices",
+  "params": [
+   {
+    "name": "start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "date_filter_type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dateFilterType"
+   },
+   {
+    "name": "invoice_number",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_invoices",
+  "module": "accounting",
+  "description": "Get Invoice By Invoice ID. (GET /v1/invoices/{invoiceId}; accounting)",
+  "method": "GET",
+  "path": "/v1/invoices/{invoiceId}",
+  "params": [
+   {
+    "name": "invoice_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "invoiceId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_payments",
+  "module": "accounting",
+  "description": "Create a Payment. (POST /v1/payments; accounting)",
+  "method": "POST",
+  "path": "/v1/payments",
+  "params": [
+   {
+    "name": "payment_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentNumber"
+   },
+   {
+    "name": "payment_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "paymentAmount"
+   },
+   {
+    "name": "payment_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentDate"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "payment_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTypeId"
+   },
+   {
+    "name": "accounting_attributes",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "accountingAttributes"
+   },
+   {
+    "name": "payment_invoices",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "paymentInvoices"
+   },
+   {
+    "name": "bank_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bankAccountId"
+   },
+   {
+    "name": "gl_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAccountId"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountType"
+   },
+   {
+    "name": "intacct_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "intacctLocationId"
+   },
+   {
+    "name": "is_imported",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isImported"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_payments",
+  "module": "accounting",
+  "description": "Get Payment and associated line items by paymentId. (GET /v1/payments/{paymentId}; accounting)",
+  "method": "GET",
+  "path": "/v1/payments/{paymentId}",
+  "params": [
+   {
+    "name": "include_line_items",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_payments",
+  "module": "accounting",
+  "description": "Update Payment. (PATCH /v1/payments/{paymentId}; accounting)",
+  "method": "PATCH",
+  "path": "/v1/payments/{paymentId}",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   },
+   {
+    "name": "payment_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "paymentAmount"
+   },
+   {
+    "name": "payment_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentDate"
+   },
+   {
+    "name": "payment_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTypeId"
+   },
+   {
+    "name": "accounting_attributes",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "accountingAttributes"
+   },
+   {
+    "name": "payment_invoices",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "paymentInvoices"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "UNDEPOSITED_FUNDS_ACCOUNT",
+     "BANK_ACCOUNT",
+     "None"
+    ],
+    "api_name": "accountType"
+   },
+   {
+    "name": "bank_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bankAccountId"
+   },
+   {
+    "name": "gl_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAccountId"
+   },
+   {
+    "name": "intacct_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "intacctLocationId"
+   },
+   {
+    "name": "payment_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Applied",
+     "PartiallyApplied",
+     "Unapplied",
+     "Void"
+    ],
+    "api_name": "paymentStatus"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_payments_invoices",
+  "module": "accounting",
+  "description": "Allocate a Payment to an Invoice. (POST /v1/payments/{paymentId}/invoices; accounting)",
+  "method": "POST",
+  "path": "/v1/payments/{paymentId}/invoices",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   },
+   {
+    "name": "invoice_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceId"
+   },
+   {
+    "name": "applied_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "appliedAmount"
+   },
+   {
+    "name": "accounting_attributes",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "accountingAttributes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_external_payments",
+  "module": "accounting",
+  "description": "External create Payment. (POST /v1/external/payments; accounting)",
+  "method": "POST",
+  "path": "/v1/external/payments",
+  "params": [
+   {
+    "name": "payment_number",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentNumber"
+   },
+   {
+    "name": "payment_amount",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "paymentAmount"
+   },
+   {
+    "name": "payment_date",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentDate"
+   },
+   {
+    "name": "payment_type_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentTypeId"
+   },
+   {
+    "name": "billing_customer_account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerAccountNumber"
+   },
+   {
+    "name": "billing_customer_accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerAccountingRefId"
+   },
+   {
+    "name": "invoices",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "enum": [
+     "UNDEPOSITED_FUNDS_ACCOUNT",
+     "BANK_ACCOUNT"
+    ],
+    "api_name": "accountType"
+   },
+   {
+    "name": "bank_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bankAccountRefId"
+   },
+   {
+    "name": "gl_account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAccountNumber"
+   },
+   {
+    "name": "gl_account_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glAccountRefId"
+   },
+   {
+    "name": "intacct_location_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "intacctLocationId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_syncstatus",
+  "module": "accounting",
+  "description": "Update Accounting Attributes by Entity. (POST /v1/syncstatus; accounting)",
+  "method": "POST",
+  "path": "/v1/syncstatus",
+  "params": [
+   {
+    "name": "accounting_entity_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingEntityId"
+   },
+   {
+    "name": "accounting_entity",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingEntity"
+   },
+   {
+    "name": "success",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "error_message",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "errorMessage"
+   },
+   {
+    "name": "build_ops_entity_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "buildOpsEntityId"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_gl_account",
+  "module": "accounting",
+  "description": "Add or update general ledger accounts. (POST /v1/gl-account; accounting)",
+  "method": "POST",
+  "path": "/v1/gl-account",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountType"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "intacct",
+     "sage",
+     "quickbooks",
+     "spectrum",
+     "sapb1",
+     "None"
+    ],
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "lsi1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi3",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi4",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi5",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi3",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_gl_account",
+  "module": "accounting",
+  "description": "Update GL-Account by ID. (PUT /v1/gl-account/{glAccountId}; accounting)",
+  "method": "PUT",
+  "path": "/v1/gl-account/{glAccountId}",
+  "params": [
+   {
+    "name": "gl_account_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "glAccountId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountType"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "intacct",
+     "sage",
+     "quickbooks",
+     "spectrum",
+     "sapb1",
+     "None"
+    ],
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi3",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi4",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "lsi5",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "gsi3",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_gl_account",
+  "module": "accounting",
+  "description": "Get GL-Account by ID. (GET /v1/gl-account/{glAccountId}; accounting)",
+  "method": "GET",
+  "path": "/v1/gl-account/{glAccountId}",
+  "params": [
+   {
+    "name": "gl_account_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "glAccountId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_accounting_attribute",
+  "module": "accounting",
+  "description": "Find all Accounting Attributes for a Tenant. (GET /v1/accounting-attribute; accounting)",
+  "method": "GET",
+  "path": "/v1/accounting-attribute",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_accounting_attribute",
+  "module": "accounting",
+  "description": "Find one Accounting Attribute for a Tenant. (GET /v1/accounting-attribute/{fieldName}; accounting)",
+  "method": "GET",
+  "path": "/v1/accounting-attribute/{fieldName}",
+  "params": [
+   {
+    "name": "field_name",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "fieldName"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_accounting_attribute",
+  "module": "accounting",
+  "description": "Create an Accounting Attribute for a Tenant. (POST /v1/accounting-attribute/{fieldName}; accounting)",
+  "method": "POST",
+  "path": "/v1/accounting-attribute/{fieldName}",
+  "params": [
+   {
+    "name": "field_name",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "fieldName"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_accounting_attribute_values",
+  "module": "accounting",
+  "description": "Find Accounting Attribute Values for a parent entity. (GET /v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}; accounting)",
+  "method": "GET",
+  "path": "/v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}",
+  "params": [
+   {
+    "name": "parent_entity_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityId"
+   },
+   {
+    "name": "parent_entity_type",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityType"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_accounting_attribute_values",
+  "module": "accounting",
+  "description": "Put Accounting Attribute Values for a parent entity. (PUT /v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}; accounting)",
+  "method": "PUT",
+  "path": "/v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}",
+  "params": [
+   {
+    "name": "parent_entity_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityId"
+   },
+   {
+    "name": "parent_entity_type",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityType"
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "tenant_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "tenantId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_accounting_attribute_values",
+  "module": "accounting",
+  "description": "Put Accounting Attribute Values for a parent entity. (POST /v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}; accounting)",
+  "method": "POST",
+  "path": "/v1/accounting-attribute-values/{parentEntityType}/{parentEntityId}",
+  "params": [
+   {
+    "name": "parent_entity_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityId"
+   },
+   {
+    "name": "parent_entity_type",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "parentEntityType"
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "tenant_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "tenantId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_payment_types",
+  "module": "accounting",
+  "description": "Get PaymentTypes List. (GET /v1/payment-types; accounting)",
+  "method": "GET",
+  "path": "/v1/payment-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_payment_types",
+  "module": "accounting",
+  "description": "Create PaymentType. (POST /v1/payment-types; accounting)",
+  "method": "POST",
+  "path": "/v1/payment-types",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "bo_payment_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "boPaymentType"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_payment_types",
+  "module": "accounting",
+  "description": "Get PaymentTypes by ID. (GET /v1/payment-types/{id}; accounting)",
+  "method": "GET",
+  "path": "/v1/payment-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_payment_types",
+  "module": "accounting",
+  "description": "Update PaymentType. (PUT /v1/payment-types/{id}; accounting)",
+  "method": "PUT",
+  "path": "/v1/payment-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "bo_payment_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "boPaymentType"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_payments_line_items",
+  "module": "accounting",
+  "description": "Update Payment line item. (PUT /v1/payments/{paymentId}/line-items/{paymentLineItemId}; accounting)",
+  "method": "PUT",
+  "path": "/v1/payments/{paymentId}/line-items/{paymentLineItemId}",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   },
+   {
+    "name": "payment_line_item_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentLineItemId"
+   },
+   {
+    "name": "applied_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "appliedAmount"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_payments_line_items",
+  "module": "accounting",
+  "description": "Get Payment line item by ID. (GET /v1/payments/{paymentId}/line-items/{paymentLineItemId}; accounting)",
+  "method": "GET",
+  "path": "/v1/payments/{paymentId}/line-items/{paymentLineItemId}",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   },
+   {
+    "name": "payment_line_item_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentLineItemId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_payments_line_items",
+  "module": "accounting",
+  "description": "Get Payment line items list. (GET /v1/payments/{paymentId}/line-items; accounting)",
+  "method": "GET",
+  "path": "/v1/payments/{paymentId}/line-items",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_payments_void",
+  "module": "accounting",
+  "description": "Void a payment. (PUT /v1/payments/{paymentId}/void; accounting)",
+  "method": "PUT",
+  "path": "/v1/payments/{paymentId}/void",
+  "params": [
+   {
+    "name": "payment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "paymentId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_inventory_accounting_integrations",
+  "module": "accounting",
+  "description": "[DEPRECATED] Get Inventory Accounting Integration by Id. (GET /v1/inventory-accounting-integrations/{id}; accounting)",
+  "method": "GET",
+  "path": "/v1/inventory-accounting-integrations/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_dimensions",
+  "module": "accounting",
+  "description": "Get Dimensions List. (GET /v1/dimensions; accounting)",
+  "method": "GET",
+  "path": "/v1/dimensions",
+  "params": [
+   {
+    "name": "type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_dimensions",
+  "module": "accounting",
+  "description": "Get Dimension By ID. (GET /v1/dimensions/{id}; accounting)",
+  "method": "GET",
+  "path": "/v1/dimensions/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_classes",
+  "module": "accounting",
+  "description": "Get Classes List. (GET /v1/classes; accounting)",
+  "method": "GET",
+  "path": "/v1/classes",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ }
+]

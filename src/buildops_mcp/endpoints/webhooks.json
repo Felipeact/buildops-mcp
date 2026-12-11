@@ -1,0 +1,102 @@
+[
+ {
+  "name": "buildops_update_notifications_registrations",
+  "module": "webhooks",
+  "description": "Register a new callback. (PUT /v1/notifications/registrations; webhooks)",
+  "method": "PUT",
+  "path": "/v1/notifications/registrations",
+  "params": [
+   {
+    "name": "event_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "create",
+     "update",
+     "delete"
+    ],
+    "api_name": "eventType"
+   },
+   {
+    "name": "entity",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "callback_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "callbackUrl"
+   },
+   {
+    "name": "tenant_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "tenantId"
+   },
+   {
+    "name": "secret",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_notifications_registrations",
+  "module": "webhooks",
+  "description": "Get Registrations List by tenantId. (GET /v1/notifications/registrations; webhooks)",
+  "method": "GET",
+  "path": "/v1/notifications/registrations",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_delete_notifications_registrations",
+  "module": "webhooks",
+  "description": "Delete a webhook registration. (DELETE /v1/notifications/registrations/{id}; webhooks)",
+  "method": "DELETE",
+  "path": "/v1/notifications/registrations/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_signing_public_key",
+  "module": "webhooks",
+  "description": "Get current public key in PEM format. (GET /v1/signing/public-key; webhooks)",
+  "method": "GET",
+  "path": "/v1/signing/public-key",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

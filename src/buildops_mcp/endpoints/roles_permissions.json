@@ -1,0 +1,44 @@
+[
+ {
+  "name": "buildops_list_roles_simple",
+  "module": "roles-permissions",
+  "description": "List Tenant Roles. (GET /v1/roles/simple; roles-permissions)",
+  "method": "GET",
+  "path": "/v1/roles/simple",
+  "params": [
+   {
+    "name": "is_active",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_roles_employees",
+  "module": "roles-permissions",
+  "description": "Get Role by Employee ID. (GET /v1/roles/employees/{employeeId}; roles-permissions)",
+  "method": "GET",
+  "path": "/v1/roles/employees/{employeeId}",
+  "params": [
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "employeeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

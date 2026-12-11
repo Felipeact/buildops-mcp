@@ -1,10 +1,1161 @@
 [
-  {
-    "name": "buildops_list_customers",
-    "description": "List customers in the BuildOps tenant (paginated).",
-    "method": "GET",
-    "path": "/v1/customers",
-    "pagination": {"style": "page", "items_key": "items", "page_param": "page", "size_param": "limit", "page_size": 100},
-    "params": []
-  }
+ {
+  "name": "buildops_list_customers",
+  "module": "master-data",
+  "description": "Get Customers List. (GET /v1/customers; master-data)",
+  "method": "GET",
+  "path": "/v1/customers",
+  "params": [
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "limit",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_customers",
+  "module": "master-data",
+  "description": "Create a customer. (POST /v1/customers; master-data)",
+  "method": "POST",
+  "path": "/v1/customers",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "customer_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerType"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerNumber"
+   },
+   {
+    "name": "credit_limit",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "creditLimit"
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "tax_rate_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateValue"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "same_address",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "sameAddress"
+   },
+   {
+    "name": "phone_primary",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "phonePrimary"
+   },
+   {
+    "name": "phone_alternate",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "phoneAlternate"
+   },
+   {
+    "name": "receive_sms",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "receiveSMS"
+   },
+   {
+    "name": "tax_exempt_id_value",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxExemptIdValue"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "invoice_preset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoicePresetId"
+   },
+   {
+    "name": "invoice_delivery_pref",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceDeliveryPref"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "equipment_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentPriceBookId"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "active",
+     "inactive",
+     "disabled"
+    ]
+   },
+   {
+    "name": "accounting_attributes",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "accountingAttributes"
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_customers",
+  "module": "master-data",
+  "description": "Get Customer by ID. (GET /v1/customers/{id}; master-data)",
+  "method": "GET",
+  "path": "/v1/customers/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_customers",
+  "module": "master-data",
+  "description": "Update a Customer by ID. (PUT /v1/customers/{id}; master-data)",
+  "method": "PUT",
+  "path": "/v1/customers/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "customer_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerType"
+   },
+   {
+    "name": "customer_type_value",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerTypeValue"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerNumber"
+   },
+   {
+    "name": "credit_limit",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "creditLimit"
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "tax_rate_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateValue"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "same_address",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "sameAddress"
+   },
+   {
+    "name": "phone_primary",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "phonePrimary"
+   },
+   {
+    "name": "phone_alternate",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "phoneAlternate"
+   },
+   {
+    "name": "receive_sms",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "receiveSMS"
+   },
+   {
+    "name": "tax_exempt_id_value",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxExemptIdValue"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "invoice_preset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoicePresetId"
+   },
+   {
+    "name": "invoice_delivery_pref",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceDeliveryPref"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "equipment_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentPriceBookId"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "active",
+     "inactive",
+     "disabled"
+    ]
+   },
+   {
+    "name": "accounting_attributes",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "accountingAttributes"
+   },
+   {
+    "name": "addresses",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_employees",
+  "module": "master-data",
+  "description": "Get Employees List. (GET /v1/employees; master-data)",
+  "method": "GET",
+  "path": "/v1/employees",
+  "params": [
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_employees",
+  "module": "master-data",
+  "description": "Get Employee by Employee ID. (GET /v1/employees/{employeeId}; master-data)",
+  "method": "GET",
+  "path": "/v1/employees/{employeeId}",
+  "params": [
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "employeeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_employee",
+  "module": "master-data",
+  "description": "Batch create Employees. (POST /v2/employee; master-data)",
+  "method": "POST",
+  "path": "/v2/employee",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: {\"email*\": \"string\", \"userName*\": \"string\", \"userTitle\": \"string\", \"firstName*\": \"string\", \"lastName*\": \"string\", \"appRoleId*\": \"string\", \"labourRateGroupId*\": \"string\", \"labourTypeId*\": \"string\", \"personalEmail\": \"string\", \"cellPhone\": \"string\", \"landlinePhone\": \"string\", \"code\": \"string\", \"account"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_employee",
+  "module": "master-data",
+  "description": "Batch update Employees. (PATCH /v2/employee; master-data)",
+  "method": "PATCH",
+  "path": "/v2/employee",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: {\"id*\": \"string\", \"firstName\": \"string\", \"lastName\": \"string\", \"userTitle\": \"string\", \"labourRateGroupId\": \"string\", \"labourTypeId\": \"string\", \"departments\": [\"object\"], \"contactAddresses\": [\"object\"], \"personalEmail\": \"string\", \"cellPhone\": \"string\", \"landlinePhone\": \"string\", \"code\": \"string\", \"ac"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_employee_list",
+  "module": "master-data",
+  "description": "List of Employees. (GET /v2/employee/list; master-data)",
+  "method": "GET",
+  "path": "/v2/employee/list",
+  "params": [
+   {
+    "name": "sort_by",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sortBy"
+   },
+   {
+    "name": "sort_order",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   },
+   {
+    "name": "filters",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "limit",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_employee_resend_invite_email",
+  "module": "master-data",
+  "description": "Resend invite emails to employees. (POST /v2/employee/resend-invite-email; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/resend-invite-email",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_search_employee_list_by_ids",
+  "module": "master-data",
+  "description": "Fetch employees by IDs. (POST /v2/employee/list-by-ids; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/list-by-ids",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_employee_invite",
+  "module": "master-data",
+  "description": "Batch invite employees. (POST /v2/employee/invite; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/invite",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_search_employee_get_sso_status",
+  "module": "master-data",
+  "description": "Get SSO status for employees. (POST /v2/employee/get-sso-status; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/get-sso-status",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_employee_enable_login",
+  "module": "master-data",
+  "description": "Enable login for employees. (POST /v2/employee/enable-login; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/enable-login",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_employee_disable_login",
+  "module": "master-data",
+  "description": "Disable login for employees. (POST /v2/employee/disable-login; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/disable-login",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_employee_deactivate",
+  "module": "master-data",
+  "description": "Batch deactivate employees. (POST /v2/employee/deactivate; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/deactivate",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_employee_activate",
+  "module": "master-data",
+  "description": "Batch activate employees. (POST /v2/employee/activate; master-data)",
+  "method": "POST",
+  "path": "/v2/employee/activate",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_employee_update_usernames_or_emails",
+  "module": "master-data",
+  "description": "Update usernames or emails. (PATCH /v2/employee/update-usernames-or-emails; master-data)",
+  "method": "PATCH",
+  "path": "/v2/employee/update-usernames-or-emails",
+  "params": [
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: {\"employeeId*\": \"string\", \"newUsername\": \"string\", \"newEmail\": \"string\"}"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_employee_list_by_email",
+  "module": "master-data",
+  "description": "Fetch employees by email. (GET /v2/employee/list-by-email; master-data)",
+  "method": "GET",
+  "path": "/v2/employee/list-by-email",
+  "params": [
+   {
+    "name": "email",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_employee_by_username",
+  "module": "master-data",
+  "description": "Find employee by username. (GET /v2/employee/by-username/{userName}; master-data)",
+  "method": "GET",
+  "path": "/v2/employee/by-username/{userName}",
+  "params": [
+   {
+    "name": "user_name",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "userName"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_addresses",
+  "module": "master-data",
+  "description": "Update Address By Address ID. (PUT /v1/addresses/{id}; master-data)",
+  "method": "PUT",
+  "path": "/v1/addresses/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "bill_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billTo"
+   },
+   {
+    "name": "ship_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "shipTo"
+   },
+   {
+    "name": "address_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "billingAddress",
+     "propertyAddress",
+     "businessAddress",
+     "shippingAddress"
+    ],
+    "api_name": "addressType"
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "address_line2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine2"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "latitude",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "longitude",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_addresses",
+  "module": "master-data",
+  "description": "Get Address by ID. (GET /v1/addresses/{id}; master-data)",
+  "method": "GET",
+  "path": "/v1/addresses/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_customers_properties",
+  "module": "master-data",
+  "description": "Get Properties List by customerId. (GET /v1/customers/{id}/properties; master-data)",
+  "method": "GET",
+  "path": "/v1/customers/{id}/properties",
+  "params": [
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include_addresses",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_settings_custom_fields_customer_tags",
+  "module": "master-data",
+  "description": "Get Customer Tags by TenantId. (GET /v1/settings/custom-fields/customer-tags; master-data)",
+  "method": "GET",
+  "path": "/v1/settings/custom-fields/customer-tags",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_customers_tags",
+  "module": "master-data",
+  "description": "Associate Customer Tag to a Customer. (POST /v1/customers/{id}/tags; master-data)",
+  "method": "POST",
+  "path": "/v1/customers/{id}/tags",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "items",
+    "where": "body_root",
+    "type": "array",
+    "required": true,
+    "description": "JSON array sent as the request body. Item shape: \"string\""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_customers_tags",
+  "module": "master-data",
+  "description": "Disassociate a Customer Tag for a Customer. (DELETE /v1/customers/{id}/tags/{tagId}; master-data)",
+  "method": "DELETE",
+  "path": "/v1/customers/{id}/tags/{tagId}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "tag_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "tagId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_addresses",
+  "module": "master-data",
+  "description": "Get Addresses List by TenantId. (GET /v1/addresses; master-data)",
+  "method": "GET",
+  "path": "/v1/addresses",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ }
 ]

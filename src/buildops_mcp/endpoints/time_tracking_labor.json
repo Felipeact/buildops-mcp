@@ -1,0 +1,1485 @@
+[
+ {
+  "name": "buildops_list_reports_timesheets_event_ids",
+  "module": "time-tracking-labor",
+  "description": "Timesheet Report V3 - GET Event IDs. (GET /v1/reports/timesheets/event-ids; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/reports/timesheets/event-ids",
+  "params": [
+   {
+    "name": "start_date",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "end_date",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "endDate"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_reports_timesheet_events_details",
+  "module": "time-tracking-labor",
+  "description": "Timesheet Report V3 - Event Details. (POST /v1/reports/timesheet-events/details; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/reports/timesheet-events/details",
+  "params": [
+   {
+    "name": "start_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "end_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "endDate"
+   },
+   {
+    "name": "events",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_clockins_breaks",
+  "module": "time-tracking-labor",
+  "description": "Get Daily Shift / Clockins Breaks. (GET /v1/clockins-breaks; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/clockins-breaks",
+  "params": [
+   {
+    "name": "start_date",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "end_date",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "endDate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_timesheet_binders",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Binders List. (GET /v1/timesheet-binders; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-binders",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_timesheet_binders",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Binder by ID. (GET /v1/timesheet-binders/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-binders/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_timesheet_binders_entries",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Entries List. (GET /v1/timesheet-binders/{id}/entries; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-binders/{id}/entries",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_timesheet_binders_entries",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Entry by Entry ID. (GET /v1/timesheet-binders/{id}/entries/{entryId}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-binders/{id}/entries/{entryId}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "entry_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "entryId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_timesheet_periods",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Periods List. (GET /v1/timesheet-periods; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-periods",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_timesheet_periods",
+  "module": "time-tracking-labor",
+  "description": "Get Timesheet Period by ID. (GET /v1/timesheet-periods/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-periods/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_personnel_payroll_hour_rates",
+  "module": "time-tracking-labor",
+  "description": "Create personnel rates in bulk. (POST /v1/personnel-payroll-hour-rates; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/personnel-payroll-hour-rates",
+  "params": [
+   {
+    "name": "personnel_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "personnelRates"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_personnel_payroll_hour_rates",
+  "module": "time-tracking-labor",
+  "description": "Update personnel rates in bulk. (PATCH /v1/personnel-payroll-hour-rates; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/personnel-payroll-hour-rates",
+  "params": [
+   {
+    "name": "personnel_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "personnelRates"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_personnel_payroll_hour_rates_employee",
+  "module": "time-tracking-labor",
+  "description": "Get personnel payroll hour rates by employee ID. (GET /v1/personnel-payroll-hour-rates/employee/{employeeId}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/personnel-payroll-hour-rates/employee/{employeeId}",
+  "params": [
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "employeeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_billing_product_group_entries",
+  "module": "time-tracking-labor",
+  "description": "Get a list of billing product group entries. (GET /v1/billing-product-group-entries; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/billing-product-group-entries",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_billing_product_group_entries",
+  "module": "time-tracking-labor",
+  "description": "Create billing product group entries in bulk. (POST /v1/billing-product-group-entries; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/billing-product-group-entries",
+  "params": [
+   {
+    "name": "billing_product_group_entries",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "billingProductGroupEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_billing_product_group_entries",
+  "module": "time-tracking-labor",
+  "description": "Update billing product group entries in bulk. (PATCH /v1/billing-product-group-entries; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/billing-product-group-entries",
+  "params": [
+   {
+    "name": "billing_product_group_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "billingProductGroupEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_billing_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Get a list of billing hour types. (GET /v1/billing-hour-types; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/billing-hour-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_billing_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Create billing hour types in bulk. (POST /v1/billing-hour-types; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/billing-hour-types",
+  "params": [
+   {
+    "name": "billing_hour_types",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "billingHourTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_billing_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Update billing hour types in bulk. (PATCH /v1/billing-hour-types; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/billing-hour-types",
+  "params": [
+   {
+    "name": "billing_hour_types",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "billingHourTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_billing_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Get Billing Hour Type by ID. (GET /v1/billing-hour-types/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/billing-hour-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_labor_billing_products_default",
+  "module": "time-tracking-labor",
+  "description": "Get the default labor billing product. (GET /v1/labor-billing-products/default; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/labor-billing-products/default",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_labor_billing_products_default",
+  "module": "time-tracking-labor",
+  "description": "Update the default labor billing product. (PUT /v1/labor-billing-products/default; time-tracking-labor)",
+  "method": "PUT",
+  "path": "/v1/labor-billing-products/default",
+  "params": [
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_labor_rate_modifiers",
+  "module": "time-tracking-labor",
+  "description": "Create labor rate modifiers in bulk. (POST /v1/labor-rate-modifiers; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/labor-rate-modifiers",
+  "params": [
+   {
+    "name": "labor_rate_modifiers",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "laborRateModifiers"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_labor_rate_modifiers",
+  "module": "time-tracking-labor",
+  "description": "Get labor rate modifiers list. (GET /v1/labor-rate-modifiers; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/labor-rate-modifiers",
+  "params": [
+   {
+    "name": "department_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "employee_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "payroll_hour_type_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_labor_rate_modifiers",
+  "module": "time-tracking-labor",
+  "description": "Update labor rate modifiers in bulk. (PATCH /v1/labor-rate-modifiers; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/labor-rate-modifiers",
+  "params": [
+   {
+    "name": "labor_rate_modifiers",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "laborRateModifiers"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_time_entries_job",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entry by Job ID. (GET /v1/time-entries/job/{job_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/job/{job_id}",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_time_entries_project",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entry by Project ID. (GET /v1/time-entries/project/{project_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/project/{project_id}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_time_entries_updated_date_time_datetimerange",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entries by Last Updated DateTime Range. (GET /v1/time-entries/updated-date-time/datetimerange; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/updated-date-time/datetimerange",
+  "params": [
+   {
+    "name": "date_start",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateEnd"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_time_entries_datetimerange",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entry by Date Range. (GET /v1/time-entries/datetimerange; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/datetimerange",
+  "params": [
+   {
+    "name": "date_start",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateEnd"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_time_entries_employee_date",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entry by Employee ID and Date. (GET /v1/time-entries/employee/{employee_id}/date/{date}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/employee/{employee_id}/date/{date}",
+  "params": [
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "date",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_time_entries_employee_datetimerange",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entry by Employee ID and Date Range. (GET /v1/time-entries/employee/{employee_id}/datetimerange; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/employee/{employee_id}/datetimerange",
+  "params": [
+   {
+    "name": "date_start",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateEnd"
+   },
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_time_entries_daily_report",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Time Entries by Daily Report ID. (GET /v1/time-entries/daily-report/{daily_report_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/time-entries/daily-report/{daily_report_id}",
+  "params": [
+   {
+    "name": "daily_report_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_time_entries",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Bulk Create Time Entries. (POST /v1/time-entries; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/time-entries",
+  "params": [
+   {
+    "name": "time_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "timeEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_time_entries",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Bulk Update Time Entries. (PATCH /v1/time-entries; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/time-entries",
+  "params": [
+   {
+    "name": "time_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "timeEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_payroll_hour_entries_job",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Payroll Hour Entries by Job ID. (GET /v1/payroll-hour-entries/job/{job_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-hour-entries/job/{job_id}",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_payroll_hour_entries_project",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Payroll Hour Entries by Project ID. (GET /v1/payroll-hour-entries/project/{project_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-hour-entries/project/{project_id}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_payroll_hour_entries_datetimerange",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Payroll Hour Entries by Date Range. (GET /v1/payroll-hour-entries/datetimerange; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-hour-entries/datetimerange",
+  "params": [
+   {
+    "name": "date_start",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateEnd"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_payroll_hour_entries_employee_datetimerange",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Payroll Hour Entries by Employee Date Range. (GET /v1/payroll-hour-entries/employee/{employee_id}/datetimerange; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-hour-entries/employee/{employee_id}/datetimerange",
+  "params": [
+   {
+    "name": "date_start",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "dateEnd"
+   },
+   {
+    "name": "employee_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_payroll_hour_entries_daily_report",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Payroll Hour Entries by Daily Report ID. (GET /v1/payroll-hour-entries/daily-report/{daily_report_id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-hour-entries/daily-report/{daily_report_id}",
+  "params": [
+   {
+    "name": "daily_report_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_payroll_hour_entries",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Bulk Create Payroll Hour Entries.. (POST /v1/payroll-hour-entries; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/payroll-hour-entries",
+  "params": [
+   {
+    "name": "payroll_hour_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "payrollHourEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_payroll_hour_entries",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Bulk Update Payroll Hour Entries. (PATCH /v1/payroll-hour-entries; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/payroll-hour-entries",
+  "params": [
+   {
+    "name": "payroll_hour_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "payrollHourEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_payroll_labor_rates",
+  "module": "time-tracking-labor",
+  "description": "Get payroll labor rates. (GET /v1/payroll-labor-rates; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/payroll-labor-rates",
+  "params": [
+   {
+    "name": "labor_group_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "labor_type_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "payroll_hour_type_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "rates"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_payroll_labor_rates",
+  "module": "time-tracking-labor",
+  "description": "Bulk Create Payroll Labor Rates. (POST /v1/payroll-labor-rates; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/payroll-labor-rates",
+  "params": [
+   {
+    "name": "payroll_labor_rates",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "payrollLaborRates"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_payroll_labor_rates",
+  "module": "time-tracking-labor",
+  "description": "Bulk Update Payroll Labor Rates. (PATCH /v1/payroll-labor-rates; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/payroll-labor-rates",
+  "params": [
+   {
+    "name": "payroll_labor_rates",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "payrollLaborRates"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_labor_types",
+  "module": "time-tracking-labor",
+  "description": "Get a list of labor types. (GET /v2/labor-types; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/labor-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_labor_types",
+  "module": "time-tracking-labor",
+  "description": "Create labor types in bulk. (POST /v2/labor-types; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v2/labor-types",
+  "params": [
+   {
+    "name": "labor_types",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "laborTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_labor_types",
+  "module": "time-tracking-labor",
+  "description": "Bulk Update Labor Types. (PATCH /v2/labor-types; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v2/labor-types",
+  "params": [
+   {
+    "name": "labor_types",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "laborTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_labor_types",
+  "module": "time-tracking-labor",
+  "description": "Get Labor Type by ID. (GET /v2/labor-types/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/labor-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_payroll_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Get all payroll hour types for tenant. (GET /v2/payroll-hour-types; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/payroll-hour-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_payroll_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Bulk create payroll hour types. (POST /v2/payroll-hour-types; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v2/payroll-hour-types",
+  "params": [
+   {
+    "name": "payroll_hour_types",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "payrollHourTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_payroll_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Bulk Update Payroll Hour Types. (PATCH /v2/payroll-hour-types; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v2/payroll-hour-types",
+  "params": [
+   {
+    "name": "payroll_hour_types",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "payrollHourTypes"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_payroll_hour_types",
+  "module": "time-tracking-labor",
+  "description": "Get payroll hour type by ID. (GET /v2/payroll-hour-types/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/payroll-hour-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_labor_rate_groups",
+  "module": "time-tracking-labor",
+  "description": "Get a list of labor rate groups. (GET /v2/labor-rate-groups; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/labor-rate-groups",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_labor_rate_groups",
+  "module": "time-tracking-labor",
+  "description": "Create labor rate groups in bulk. (POST /v2/labor-rate-groups; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v2/labor-rate-groups",
+  "params": [
+   {
+    "name": "labor_rate_groups",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "laborRateGroups"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_labor_rate_groups",
+  "module": "time-tracking-labor",
+  "description": "Bulk Update Labor Rate Groups. (PATCH /v2/labor-rate-groups; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v2/labor-rate-groups",
+  "params": [
+   {
+    "name": "labor_rate_groups",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "laborRateGroups"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_labor_rate_groups",
+  "module": "time-tracking-labor",
+  "description": "Get a labor rate group by id. (GET /v2/labor-rate-groups/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v2/labor-rate-groups/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_lock_entries",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Lock or Unlock Time Entries. (POST /v1/lock-entries; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/lock-entries",
+  "params": [
+   {
+    "name": "action",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "LOCK",
+     "UNLOCK"
+    ]
+   },
+   {
+    "name": "employee_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "employeeIds"
+   },
+   {
+    "name": "date_start",
+    "where": "body",
+    "type": "any",
+    "required": false,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "body",
+    "type": "any",
+    "required": false,
+    "description": "",
+    "api_name": "dateEnd"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_timesheet_notes",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Create Timesheet Note. (POST /v1/timesheet-notes; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/timesheet-notes",
+  "params": [
+   {
+    "name": "time_entry_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "timeEntryId"
+   },
+   {
+    "name": "subject",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "attachment",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_flagged",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isFlagged"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_search_timesheet_notes_by_time_entry_ids",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Timesheet Notes By Time Entry IDs. (POST /v1/timesheet-notes/by-time-entry-ids; time-tracking-labor)",
+  "method": "POST",
+  "path": "/v1/timesheet-notes/by-time-entry-ids",
+  "params": [
+   {
+    "name": "page",
+    "where": "query",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "page_size",
+    "where": "query",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "time_entry_ids",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "timeEntryIds"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_timesheet_notes",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Get Timesheet Note by ID. (GET /v1/timesheet-notes/{id}; time-tracking-labor)",
+  "method": "GET",
+  "path": "/v1/timesheet-notes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_timesheet_notes",
+  "module": "time-tracking-labor",
+  "description": "[Alpha] Update Timesheet Note. (PATCH /v1/timesheet-notes/{id}; time-tracking-labor)",
+  "method": "PATCH",
+  "path": "/v1/timesheet-notes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "subject",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "attachment",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_flagged",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isFlagged"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ }
+]

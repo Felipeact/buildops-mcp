@@ -1,0 +1,1049 @@
+[
+ {
+  "name": "buildops_list_purchase_orders",
+  "module": "project-management",
+  "description": "Get Purchase Orders List. (GET /v1/purchase-orders; project-management)",
+  "method": "GET",
+  "path": "/v1/purchase-orders",
+  "params": [
+   {
+    "name": "po_number",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_projects",
+  "module": "project-management",
+  "description": "Get Projects List. (GET /v1/projects; project-management)",
+  "method": "GET",
+  "path": "/v1/projects",
+  "params": [
+   {
+    "name": "start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "date_filter_type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dateFilterType"
+   },
+   {
+    "name": "project_number",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include_phases",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includePhases"
+   },
+   {
+    "name": "include_cost_codes",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includeCostCodes"
+   },
+   {
+    "name": "include_phase_cost_codes",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "includePhaseCostCodes"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_projects",
+  "module": "project-management",
+  "description": "Get Project By Project ID. (GET /v1/projects/{projectId}; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_projects",
+  "module": "project-management",
+  "description": "Update Project by Project ID. (PUT /v1/projects/{projectId}; project-management)",
+  "method": "PUT",
+  "path": "/v1/projects/{projectId}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "project_owner_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectOwnerId"
+   },
+   {
+    "name": "project_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectTypeId"
+   },
+   {
+    "name": "project_subtype_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectSubtypeId"
+   },
+   {
+    "name": "number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address2",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address_city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressCity"
+   },
+   {
+    "name": "address_state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressState"
+   },
+   {
+    "name": "address_postal",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressPostal"
+   },
+   {
+    "name": "entry_for_architect_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "entryForArchitectId"
+   },
+   {
+    "name": "gc_superintendent_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "gcSuperintendentId"
+   },
+   {
+    "name": "gc_project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "gcProjectManagerId"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "foreman_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "foremanId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "img_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "imgUrl"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingRecipientId"
+   },
+   {
+    "name": "property_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "project_progress",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "projectProgress"
+   },
+   {
+    "name": "ar_balance",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "arBalance"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Bid",
+     "Accepted",
+     "Work In Progress",
+     "Work Complete",
+     "Closed",
+     "Void"
+    ]
+   },
+   {
+    "name": "date_start",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dateStart"
+   },
+   {
+    "name": "date_end",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dateEnd"
+   },
+   {
+    "name": "contact_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactNumber"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "external_ponumber",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "externalPONumber"
+   },
+   {
+    "name": "send_to_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sendToId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_purchase_orders_receipts",
+  "module": "project-management",
+  "description": "Get Purchase Orders Receipts List. (GET /v1/purchase-orders-receipts; project-management)",
+  "method": "GET",
+  "path": "/v1/purchase-orders-receipts",
+  "params": [
+   {
+    "name": "start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_purchase_orders_receipts",
+  "module": "project-management",
+  "description": "Get Purchase Order Receipt By Receipt ID. (GET /v1/purchase-orders-receipts/{receiptId}; project-management)",
+  "method": "GET",
+  "path": "/v1/purchase-orders-receipts/{receiptId}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "receiptId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_purchase_orders_receipts",
+  "module": "project-management",
+  "description": "Update Purchase Orders Receipt. (PUT /v1/purchase-orders-receipts/{receiptId}; project-management)",
+  "method": "PUT",
+  "path": "/v1/purchase-orders-receipts/{receiptId}",
+  "params": [
+   {
+    "name": "receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "receiptId"
+   },
+   {
+    "name": "receipt_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "receiptNumber"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "transaction_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "transactionDate"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "freight",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "vendor_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "payment_term_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "paymentTermId"
+   },
+   {
+    "name": "project_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "vendor_document_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "vendorDocumentNumber"
+   },
+   {
+    "name": "visit_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "visitId"
+   },
+   {
+    "name": "approval_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalStatus"
+   },
+   {
+    "name": "approval_note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNote"
+   },
+   {
+    "name": "approval_note_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteById"
+   },
+   {
+    "name": "approval_note_date_time",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "approvalNoteDateTime"
+   },
+   {
+    "name": "invoice_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceAmount"
+   },
+   {
+    "name": "default_warehouse_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultWarehouseId"
+   },
+   {
+    "name": "accounting_close_period_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingClosePeriodId"
+   },
+   {
+    "name": "is_recognized",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isRecognized"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_purchase_orders_get_by_purchase_order_07785",
+  "module": "project-management",
+  "description": "Get Purchase Order by ID. (GET /v1/purchase-orders/{purchaseOrderId}; project-management)",
+  "method": "GET",
+  "path": "/v1/purchase-orders/{purchaseOrderId}",
+  "params": [
+   {
+    "name": "purchase_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "purchaseOrderId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_wip_reports_company_settings",
+  "module": "project-management",
+  "description": "Get WIP Reports Company Settings. (GET /v1/wip-reports/company-settings; project-management)",
+  "method": "GET",
+  "path": "/v1/wip-reports/company-settings",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_wip_reports",
+  "module": "project-management",
+  "description": "Get WIP report by ID. (GET /v1/wip-reports/{wipReportId}; project-management)",
+  "method": "GET",
+  "path": "/v1/wip-reports/{wipReportId}",
+  "params": [
+   {
+    "name": "wip_report_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "wipReportId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_purchase_orders_receipts_bill",
+  "module": "project-management",
+  "description": "Updates line items of the Bill (bill readback). (PUT /v1/purchase-orders-receipts/{receiptId}/bill; project-management)",
+  "method": "PUT",
+  "path": "/v1/purchase-orders-receipts/{receiptId}/bill",
+  "params": [
+   {
+    "name": "receipt_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "receiptId"
+   },
+   {
+    "name": "lines",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_imported",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isImported"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_projects_phases",
+  "module": "project-management",
+  "description": "Get Project Phases List. (GET /v1/projects/{projectId}/phases; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/phases",
+  "params": [
+   {
+    "name": "department",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_projects_cost_codes",
+  "module": "project-management",
+  "description": "Get Cost Codes by Project ID. (GET /v1/projects/{projectId}/cost-codes; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/cost-codes",
+  "params": [
+   {
+    "name": "department",
+    "where": "query",
+    "type": "any",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "phases",
+    "where": "query",
+    "type": "any",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_projects_phases_departments",
+  "module": "project-management",
+  "description": "Get Project Phase Department List. (GET /v1/projects/{projectId}/phases/{phaseId}/departments; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/phases/{phaseId}/departments",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "phase_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "phaseId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_projects_phases_departments",
+  "module": "project-management",
+  "description": "Get Project Phase Department by ID. (GET /v1/projects/{projectId}/phases/{phaseId}/departments/{departmentId}; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/phases/{phaseId}/departments/{departmentId}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "phase_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "phaseId"
+   },
+   {
+    "name": "department_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_projects_phases",
+  "module": "project-management",
+  "description": "Get Project Phases by Phase ID. (GET /v1/projects/{projectId}/phases/{phaseId}; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/phases/{phaseId}",
+  "params": [
+   {
+    "name": "department",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "phase_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "phaseId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_projects_change_order_requests",
+  "module": "project-management",
+  "description": "Get Change Order Requests List. (GET /v1/projects/{projectId}/change-order-requests; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/change-order-requests",
+  "params": [
+   {
+    "name": "project",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_projects_change_order_requests",
+  "module": "project-management",
+  "description": "Get Change Order Request by ID. (GET /v1/projects/{projectId}/change-order-requests/{changeOrderId}; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/change-order-requests/{changeOrderId}",
+  "params": [
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "change_order_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "changeOrderId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_projects_schedule_of_values",
+  "module": "project-management",
+  "description": "Get Project Schedule of Values List. (GET /v1/projects/{projectId}/schedule-of-values; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/schedule-of-values",
+  "params": [
+   {
+    "name": "change_order_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_projects_schedule_of_values",
+  "module": "project-management",
+  "description": "Get Project Schedule of Value by ID. (GET /v1/projects/{projectId}/schedule-of-values/{scheduleOfValueId}; project-management)",
+  "method": "GET",
+  "path": "/v1/projects/{projectId}/schedule-of-values/{scheduleOfValueId}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "project_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "projectId"
+   },
+   {
+    "name": "schedule_of_value_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "scheduleOfValueId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

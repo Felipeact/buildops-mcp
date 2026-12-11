@@ -1,0 +1,289 @@
+[
+ {
+  "name": "buildops_create_ledger_transactions",
+  "module": "financialos",
+  "description": "[Alpha] Create a balanced ledger transaction. (POST /v1/ledger/transactions; financialos)",
+  "method": "POST",
+  "path": "/v1/ledger/transactions",
+  "params": [
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "effective_at",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "effectiveAt"
+   },
+   {
+    "name": "external_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "externalId"
+   },
+   {
+    "name": "currency",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "source_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sourceType"
+   },
+   {
+    "name": "source_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sourceId"
+   },
+   {
+    "name": "ledger_entries",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "ledgerEntries"
+   },
+   {
+    "name": "metadata",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_ledger_transactions",
+  "module": "financialos",
+  "description": "[Alpha] List / filter ledger transactions. (GET /v1/ledger/transactions; financialos)",
+  "method": "GET",
+  "path": "/v1/ledger/transactions",
+  "params": [
+   {
+    "name": "external_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "externalId"
+   },
+   {
+    "name": "source_type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "sourceType"
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "effective_at_gte",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveAtGte"
+   },
+   {
+    "name": "effective_at_lte",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveAtLte"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_ledger_transactions",
+  "module": "financialos",
+  "description": "[Alpha] Get a ledger transaction with its entries. (GET /v1/ledger/transactions/{transactionId}; financialos)",
+  "method": "GET",
+  "path": "/v1/ledger/transactions/{transactionId}",
+  "params": [
+   {
+    "name": "transaction_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "transactionId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_ledger_ledger_entries",
+  "module": "financialos",
+  "description": "[Alpha] List entries across transactions (reporting / aging). (GET /v1/ledger/ledger-entries; financialos)",
+  "method": "GET",
+  "path": "/v1/ledger/ledger-entries",
+  "params": [
+   {
+    "name": "ledger_account_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ledgerAccountId"
+   },
+   {
+    "name": "gl_code",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "glCode"
+   },
+   {
+    "name": "effective_at_gte",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveAtGte"
+   },
+   {
+    "name": "effective_at_lte",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveAtLte"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_imports",
+  "module": "financialos",
+  "description": "[Alpha] Get an import batch's status, mapping, and results. (GET /v1/imports/{importId}; financialos)",
+  "method": "GET",
+  "path": "/v1/imports/{importId}",
+  "params": [
+   {
+    "name": "import_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "importId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_imports_mapping",
+  "module": "financialos",
+  "description": "[Alpha] Set or correct the column mapping for a batch. (PATCH /v1/imports/{importId}/mapping; financialos)",
+  "method": "PATCH",
+  "path": "/v1/imports/{importId}/mapping",
+  "params": [
+   {
+    "name": "import_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "importId"
+   },
+   {
+    "name": "column_mappings",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "columnMappings"
+   },
+   {
+    "name": "already_posted_to_erp",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "alreadyPostedToErp"
+   },
+   {
+    "name": "save_as_template",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "saveAsTemplate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_imports_commit",
+  "module": "financialos",
+  "description": "[Alpha] Commit a validated batch into the staging area. (POST /v1/imports/{importId}/commit; financialos)",
+  "method": "POST",
+  "path": "/v1/imports/{importId}/commit",
+  "params": [
+   {
+    "name": "import_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "importId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ }
+]

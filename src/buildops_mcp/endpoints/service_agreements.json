@@ -1,0 +1,1498 @@
+[
+ {
+  "name": "buildops_list_checklists",
+  "module": "service-agreements",
+  "description": "Fetch checklists. (GET /v1/checklists; service-agreements)",
+  "method": "GET",
+  "path": "/v1/checklists",
+  "params": [
+   {
+    "name": "asset_type_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "checklist_type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_service_agreements",
+  "module": "service-agreements",
+  "description": "Fetch Service Agreements. (GET /v1/service-agreements; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements",
+  "params": [
+   {
+    "name": "customer_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "date_filter_type",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dateFilterType"
+   },
+   {
+    "name": "advanced_scheduling_state",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "agreement_number",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements",
+  "module": "service-agreements",
+  "description": "Create service agreement. (POST /v1/service-agreements; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements",
+  "params": [
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "agreement_name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "agreementName"
+   },
+   {
+    "name": "agreement_number",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "agreementNumber"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "service_agreement_type_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementTypeId"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "sold_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "soldById"
+   },
+   {
+    "name": "start_date",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "end_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "endDate"
+   },
+   {
+    "name": "customer_po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPoNumber"
+   },
+   {
+    "name": "billing_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "RecurringBilling",
+     "BillOnServiceCompletion",
+     "NonBillable",
+     "None"
+    ],
+    "api_name": "billingType"
+   },
+   {
+    "name": "external_contract",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "externalContract"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_service_agreements",
+  "module": "service-agreements",
+  "description": "Get service agreement by ID. (GET /v1/service-agreements/{serviceAgreementId}; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_service_agreements",
+  "module": "service-agreements",
+  "description": "Update service agreement by ID. (PATCH /v1/service-agreements/{serviceAgreementId}; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "agreement_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "agreementName"
+   },
+   {
+    "name": "agreement_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "agreementNumber"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "service_agreement_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serviceAgreementTypeId"
+   },
+   {
+    "name": "project_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "projectManagerId"
+   },
+   {
+    "name": "sold_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "soldById"
+   },
+   {
+    "name": "start_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "end_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "endDate"
+   },
+   {
+    "name": "customer_po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPoNumber"
+   },
+   {
+    "name": "billing_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "RecurringBilling",
+     "BillOnServiceCompletion",
+     "NonBillable",
+     "None"
+    ],
+    "api_name": "billingType"
+   },
+   {
+    "name": "external_contract",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "externalContract"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_service_agreements_properties",
+  "module": "service-agreements",
+  "description": "Fetch customer properties. (GET /v1/service-agreements/{serviceAgreementId}/properties; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/properties",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements_properties",
+  "module": "service-agreements",
+  "description": "Add customer property. (POST /v1/service-agreements/{serviceAgreementId}/properties; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements/{serviceAgreementId}/properties",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "property_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_service_agreements_properties",
+  "module": "service-agreements",
+  "description": "Delete customer property. (DELETE /v1/service-agreements/{serviceAgreementId}/properties/{propertyId}; service-agreements)",
+  "method": "DELETE",
+  "path": "/v1/service-agreements/{serviceAgreementId}/properties/{propertyId}",
+  "params": [
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "property_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_service_agreements_property_checklists",
+  "module": "service-agreements",
+  "description": "Fetch customer property checklists. (GET /v1/service-agreements/{serviceAgreementId}/property-checklists; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/property-checklists",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements_property_checklists",
+  "module": "service-agreements",
+  "description": "Add customer property checklist. (POST /v1/service-agreements/{serviceAgreementId}/property-checklists; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements/{serviceAgreementId}/property-checklists",
+  "params": [
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "property_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   },
+   {
+    "name": "checklist_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "checklistId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_service_agreements_property_checklists",
+  "module": "service-agreements",
+  "description": "Delete customer property checklist. (DELETE /v1/service-agreements/{serviceAgreementId}/property-checklists/{id}; service-agreements)",
+  "method": "DELETE",
+  "path": "/v1/service-agreements/{serviceAgreementId}/property-checklists/{id}",
+  "params": [
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_service_agreements_asset_checklists",
+  "module": "service-agreements",
+  "description": "Fetch asset checklists. (GET /v1/service-agreements/{serviceAgreementId}/asset-checklists; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/asset-checklists",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements_asset_checklists",
+  "module": "service-agreements",
+  "description": "Add asset checklist. (POST /v1/service-agreements/{serviceAgreementId}/asset-checklists; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements/{serviceAgreementId}/asset-checklists",
+  "params": [
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "asset_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "checklist_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "checklistId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_service_agreements_asset_checklists",
+  "module": "service-agreements",
+  "description": "Delete asset checklist. (DELETE /v1/service-agreements/{serviceAgreementId}/asset-checklists/{id}; service-agreements)",
+  "method": "DELETE",
+  "path": "/v1/service-agreements/{serviceAgreementId}/asset-checklists/{id}",
+  "params": [
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_service_agreements_task_templates",
+  "module": "service-agreements",
+  "description": "Fetch task templates. (GET /v1/service-agreements/{serviceAgreementId}/task-templates; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements_task_templates",
+  "module": "service-agreements",
+  "description": "Create task template. (POST /v1/service-agreements/{serviceAgreementId}/task-templates; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates",
+  "params": [
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "task_template_checklist_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskTemplateChecklistId"
+   },
+   {
+    "name": "start_date",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "frequency",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "DAILY",
+     "WEEKLY",
+     "BIWEEKLY",
+     "MONTHLY",
+     "QUARTERLY",
+     "SEMIANNUALLY",
+     "ANNUALLY"
+    ]
+   },
+   {
+    "name": "number_of_occurrences",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "numberOfOccurrences"
+   },
+   {
+    "name": "labor_estimate",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "laborEstimate"
+   },
+   {
+    "name": "labor_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborTypeId"
+   },
+   {
+    "name": "labor_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborGroupId"
+   },
+   {
+    "name": "hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "hourTypeId"
+   },
+   {
+    "name": "labor_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "laborRate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_service_agreements_task_templates",
+  "module": "service-agreements",
+  "description": "Update task template. (PATCH /v1/service-agreements/{serviceAgreementId}/task-templates; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "start_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "startDate"
+   },
+   {
+    "name": "frequency",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "DAILY",
+     "WEEKLY",
+     "BIWEEKLY",
+     "MONTHLY",
+     "QUARTERLY",
+     "SEMIANNUALLY",
+     "ANNUALLY"
+    ]
+   },
+   {
+    "name": "number_of_occurrences",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "numberOfOccurrences"
+   },
+   {
+    "name": "labor_estimate",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "laborEstimate"
+   },
+   {
+    "name": "labor_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborTypeId"
+   },
+   {
+    "name": "labor_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborGroupId"
+   },
+   {
+    "name": "hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "hourTypeId"
+   },
+   {
+    "name": "labor_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "laborRate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_service_agreements_task_templates",
+  "module": "service-agreements",
+  "description": "Delete task template. (DELETE /v1/service-agreements/{serviceAgreementId}/task-templates; service-agreements)",
+  "method": "DELETE",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "delete_associated_entities",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_service_agreements_task_templates_products",
+  "module": "service-agreements",
+  "description": "Fetch products. (GET /v1/service-agreements/{serviceAgreementId}/task-templates/products; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates/products",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_service_agreements_task_templates_products",
+  "module": "service-agreements",
+  "description": "Add product. (POST /v1/service-agreements/{serviceAgreementId}/task-templates/products; service-agreements)",
+  "method": "POST",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates/products",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_service_agreements_task_templates_products",
+  "module": "service-agreements",
+  "description": "Update product. (PATCH /v1/service-agreements/{serviceAgreementId}/task-templates/products/{id}; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates/products/{id}",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_service_agreements_task_templates_products",
+  "module": "service-agreements",
+  "description": "Delete product. (DELETE /v1/service-agreements/{serviceAgreementId}/task-templates/products/{id}; service-agreements)",
+  "method": "DELETE",
+  "path": "/v1/service-agreements/{serviceAgreementId}/task-templates/products/{id}",
+  "params": [
+   {
+    "name": "task_template_id",
+    "where": "query",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_service_agreement_types",
+  "module": "service-agreements",
+  "description": "Fetch service agreement types. (GET /v1/service-agreement-types; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreement-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_service_agreement_types",
+  "module": "service-agreements",
+  "description": "Get service agreement type by ID. (GET /v1/service-agreement-types/{id}; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreement-types/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_service_agreements_budgets",
+  "module": "service-agreements",
+  "description": "Get budget information. (GET /v1/service-agreements/{serviceAgreementId}/budgets; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/budgets",
+  "params": [
+   {
+    "name": "customer_property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_service_agreements_budgets_buckets",
+  "module": "service-agreements",
+  "description": "Update budget buckets. (PATCH /v1/service-agreements/{serviceAgreementId}/budgets/buckets; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}/budgets/buckets",
+  "params": [
+   {
+    "name": "customer_property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "budget_buckets",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": "",
+    "api_name": "budgetBuckets"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_service_agreements_recurrence_definition",
+  "module": "service-agreements",
+  "description": "Get recurrence definitions. (GET /v1/service-agreements/{serviceAgreementId}/recurrence-definition; service-agreements)",
+  "method": "GET",
+  "path": "/v1/service-agreements/{serviceAgreementId}/recurrence-definition",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_service_agreements_recurrence_definition",
+  "module": "service-agreements",
+  "description": "Update a recurrence definition. (PATCH /v1/service-agreements/{serviceAgreementId}/recurrence-definition/{recurrenceDefinitionId}; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}/recurrence-definition/{recurrenceDefinitionId}",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "recurrence_definition_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "recurrenceDefinitionId"
+   },
+   {
+    "name": "billing_interval",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "WEEKLY",
+     "MONTHLY",
+     "EVERY_2_MONTHS",
+     "QUARTERLY",
+     "EVERY_4_MONTHS",
+     "EVERY_6_MONTHS",
+     "ANNUALLY"
+    ],
+    "api_name": "billingInterval"
+   },
+   {
+    "name": "first_issue_date_time",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "firstIssueDateTime"
+   },
+   {
+    "name": "last_issue_date_time",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "lastIssueDateTime"
+   },
+   {
+    "name": "escalator",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "price_future_years_mode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "REPEAT_FIRST_YEAR",
+     "MANUAL",
+     "ESCALATOR",
+     "None"
+    ],
+    "api_name": "priceFutureYearsMode"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_service_agreements_recurrence_definition_year",
+  "module": "service-agreements",
+  "description": "Update a recurrence definition year. (PATCH /v1/service-agreements/{serviceAgreementId}/recurrence-definition/year/{recurrenceDefinitionYearId}; service-agreements)",
+  "method": "PATCH",
+  "path": "/v1/service-agreements/{serviceAgreementId}/recurrence-definition/year/{recurrenceDefinitionYearId}",
+  "params": [
+   {
+    "name": "service_agreement_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "recurrence_definition_year_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "recurrenceDefinitionYearId"
+   },
+   {
+    "name": "invoice_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "invoiceAmount"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_work_types",
+  "module": "service-agreements",
+  "description": "List work types. (GET /v1/work-types; service-agreements)",
+  "method": "GET",
+  "path": "/v1/work-types",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

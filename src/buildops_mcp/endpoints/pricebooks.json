@@ -1,0 +1,293 @@
+[
+ {
+  "name": "buildops_get_price_books",
+  "module": "pricebooks",
+  "description": "Get a pricebook. (GET /v1/price-books/{priceBookId}; pricebooks)",
+  "method": "GET",
+  "path": "/v1/price-books/{priceBookId}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "price_book_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "priceBookId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_search_price_books_search",
+  "module": "pricebooks",
+  "description": "Search pricebooks. (POST /v1/price-books/search; pricebooks)",
+  "method": "POST",
+  "path": "/v1/price-books/search",
+  "params": [
+   {
+    "name": "query",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "page",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "page_size",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_price_books_bulk",
+  "module": "pricebooks",
+  "description": "Start a pricebook bulk edit. (PATCH /v1/price-books/bulk; pricebooks)",
+  "method": "PATCH",
+  "path": "/v1/price-books/bulk",
+  "params": [
+   {
+    "name": "edit_type",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "enum": [
+     "HEADER",
+     "MATERIAL",
+     "LABOR",
+     "EQUIPMENT"
+    ],
+    "api_name": "editType"
+   },
+   {
+    "name": "items",
+    "where": "body",
+    "type": "array",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "dry_run",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_price_books_bulk_edit_operations",
+  "module": "pricebooks",
+  "description": "Get bulk edit operation status. (GET /v1/price-books/bulk-edit/operations/{operationId}; pricebooks)",
+  "method": "GET",
+  "path": "/v1/price-books/bulk-edit/operations/{operationId}",
+  "params": [
+   {
+    "name": "operation_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "operationId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_price_books_bulk_edit_operations_results",
+  "module": "pricebooks",
+  "description": "Get bulk edit operation results. (GET /v1/price-books/bulk-edit/operations/{operationId}/results; pricebooks)",
+  "method": "GET",
+  "path": "/v1/price-books/bulk-edit/operations/{operationId}/results",
+  "params": [
+   {
+    "name": "operation_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "operationId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_price_books_bulk_edit_operations_retry",
+  "module": "pricebooks",
+  "description": "Retry failed items of a bulk edit operation. (POST /v1/price-books/bulk-edit/operations/{operationId}/retry; pricebooks)",
+  "method": "POST",
+  "path": "/v1/price-books/bulk-edit/operations/{operationId}/retry",
+  "params": [
+   {
+    "name": "operation_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "operationId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_price_book_entries",
+  "module": "pricebooks",
+  "description": "List pricebook entries. (GET /v1/price-book-entries; pricebooks)",
+  "method": "GET",
+  "path": "/v1/price-book-entries",
+  "params": [
+   {
+    "name": "price_book_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "product_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_price_book_entries",
+  "module": "pricebooks",
+  "description": "Create a pricebook entry. (POST /v1/price-book-entries; pricebooks)",
+  "method": "POST",
+  "path": "/v1/price-book-entries",
+  "params": [
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "markup_type",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "enum": [
+     "Fixed",
+     "Percentage"
+    ],
+    "api_name": "markupType"
+   },
+   {
+    "name": "markup_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "markupValue"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_price_book_entries",
+  "module": "pricebooks",
+  "description": "Delete a pricebook entry. (DELETE /v1/price-book-entries/{priceBookEntryId}; pricebooks)",
+  "method": "DELETE",
+  "path": "/v1/price-book-entries/{priceBookEntryId}",
+  "params": [
+   {
+    "name": "price_book_entry_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "priceBookEntryId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ }
+]

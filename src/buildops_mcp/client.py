@@ -39,6 +39,29 @@ def validate_base_url(url: str, allowed: list[str]) -> None:
         raise SecurityViolation(f"upstream host {host!r} not in allowlist")
 
 
+def flatten_query(params: dict[str, Any]) -> list[tuple[str, str]]:
+    """OpenAPI deepObject/explode serialisation: {a:{b:1}} -> a[b]=1, {a:[1,2]} -> a=1&a=2."""
+    out: list[tuple[str, str]] = []
+
+    def put(k: str, v: Any) -> None:
+        if v is None:
+            return
+        if isinstance(v, dict):
+            for kk, vv in v.items():
+                put(f"{k}[{kk}]", vv)
+        elif isinstance(v, (list, tuple)):
+            for vv in v:
+                put(k, vv)
+        elif isinstance(v, bool):
+            out.append((k, "true" if v else "false"))
+        else:
+            out.append((k, str(v)))
+
+    for k, v in params.items():
+        put(k, v)
+    return out
+
+
 def build_path(template: str, path_params: dict[str, Any]) -> str:
     """Fill ``/jobs/{job_id}`` safely. Every value must be a single clean path segment."""
     def sub(m: re.Match[str]) -> str:
@@ -99,7 +122,7 @@ class BuildOpsClient:
     # ---- core request -----------------------------------------------------------------
     async def request(self, method: Method, path: str, *, params: dict[str, Any] | None = None,
                       json: Any = None) -> Any:
-        params = {k: v for k, v in (params or {}).items() if v is not None}
+        params = flatten_query(params or {})
         attempt, refreshed = 0, False
         while True:
             await self._bucket.acquire()
