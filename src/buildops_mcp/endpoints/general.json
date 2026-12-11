@@ -1,0 +1,16 @@
+[
+  {
+    "name": "buildops_health_check",
+    "description": "Check whether the BuildOps API is healthy.",
+    "method": "GET",
+    "path": "/health",
+    "params": []
+  },
+  {
+    "name": "buildops_get_auth_scope",
+    "description": "Show which tenants the configured BuildOps credentials can access.",
+    "method": "GET",
+    "path": "/v1/auth/scope",
+    "params": []
+  }
+]
