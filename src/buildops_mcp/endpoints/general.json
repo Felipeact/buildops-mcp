@@ -1,16 +1,55 @@
 [
-  {
-    "name": "buildops_health_check",
-    "description": "Check whether the BuildOps API is healthy.",
-    "method": "GET",
-    "path": "/health",
-    "params": []
+ {
+  "name": "buildops_list_health",
+  "module": "general",
+  "description": "Health Check. (GET /health; general)",
+  "method": "GET",
+  "path": "/health",
+  "params": [],
+  "pagination": {
+   "style": "none"
   },
-  {
-    "name": "buildops_get_auth_scope",
-    "description": "Show which tenants the configured BuildOps credentials can access.",
-    "method": "GET",
-    "path": "/v1/auth/scope",
-    "params": []
-  }
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_auth_token",
+  "module": "general",
+  "description": "Generate JWT Token. (POST /v1/auth/token; general)",
+  "method": "POST",
+  "path": "/v1/auth/token",
+  "params": [
+   {
+    "name": "client_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "clientId"
+   },
+   {
+    "name": "client_secret",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "clientSecret"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_auth_scope",
+  "module": "general",
+  "description": "Get Token Scope. (GET /v1/auth/scope; general)",
+  "method": "GET",
+  "path": "/v1/auth/scope",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
 ]

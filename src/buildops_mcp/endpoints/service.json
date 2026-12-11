@@ -1,0 +1,3926 @@
+[
+ {
+  "name": "buildops_list_products",
+  "module": "service",
+  "description": "Get Products List. (GET /v1/products; service)",
+  "method": "GET",
+  "path": "/v1/products",
+  "params": [
+   {
+    "name": "code",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_departments",
+  "module": "service",
+  "description": "Get Departments List. (GET /v1/departments; service)",
+  "method": "GET",
+  "path": "/v1/departments",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "departments"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_departments",
+  "module": "service",
+  "description": "Get Department by Department ID. (GET /v1/departments/{departmentId}; service)",
+  "method": "GET",
+  "path": "/v1/departments/{departmentId}",
+  "params": [
+   {
+    "name": "department_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "departmentId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_properties",
+  "module": "service",
+  "description": "Get Property By Property ID. (GET /v1/properties/{id}; service)",
+  "method": "GET",
+  "path": "/v1/properties/{id}",
+  "params": [
+   {
+    "name": "include_addresses",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_properties",
+  "module": "service",
+  "description": "Update Property By Property ID. (PUT /v1/properties/{id}; service)",
+  "method": "PUT",
+  "path": "/v1/properties/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "company_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "companyName"
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "customer_property_type_value",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyTypeValue"
+   },
+   {
+    "name": "bill_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billTo"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "default_billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultBillingRecipientId"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "same_address",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "sameAddress"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "equipment_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentPriceBookId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_properties",
+  "module": "service",
+  "description": "Create a Property. (POST /v1/properties; service)",
+  "method": "POST",
+  "path": "/v1/properties",
+  "params": [
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "company_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "companyName"
+   },
+   {
+    "name": "account_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountNumber"
+   },
+   {
+    "name": "customer_property_type_value",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyTypeValue"
+   },
+   {
+    "name": "bill_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billTo"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "default_billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "defaultBillingRecipientId"
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "same_address",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "sameAddress"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "equipment_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "equipmentPriceBookId"
+   },
+   {
+    "name": "address_line1",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressLine1"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "zipcode",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "latitude",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "longitude",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "address_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "addressType"
+   },
+   {
+    "name": "country",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "syncStatus"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_properties",
+  "module": "service",
+  "description": "Get Properties by tenantId. (GET /v1/properties; service)",
+  "method": "GET",
+  "path": "/v1/properties",
+  "params": [
+   {
+    "name": "include_addresses",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_properties_tasks",
+  "module": "service",
+  "description": "Get all tasks on a property. (GET /v1/properties/{propertyId}/tasks; service)",
+  "method": "GET",
+  "path": "/v1/properties/{propertyId}/tasks",
+  "params": [
+   {
+    "name": "property_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_properties_tasks",
+  "module": "service",
+  "description": "Create task in property. (POST /v1/properties/{propertyId}/tasks; service)",
+  "method": "POST",
+  "path": "/v1/properties/{propertyId}/tasks",
+  "params": [
+   {
+    "name": "property_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "task_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "taskEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_customers_representatives",
+  "module": "service",
+  "description": "Add Customer Representative by customerId. (POST /v1/customers/{id}/representatives; service)",
+  "method": "POST",
+  "path": "/v1/customers/{id}/representatives",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "is_do_not_call",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isDoNotCall"
+   },
+   {
+    "name": "is_email_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isEmailOptOut"
+   },
+   {
+    "name": "is_sms_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isSmsOptOut"
+   },
+   {
+    "name": "salutation",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "firstName"
+   },
+   {
+    "name": "last_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "lastName"
+   },
+   {
+    "name": "middle_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "middleName"
+   },
+   {
+    "name": "nick_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "nickName"
+   },
+   {
+    "name": "profile_picture_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "profilePictureUrl"
+   },
+   {
+    "name": "user_title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "userTitle"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "cell_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "cellPhone"
+   },
+   {
+    "name": "contact_role",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactRole"
+   },
+   {
+    "name": "best_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bestContact"
+   },
+   {
+    "name": "landline_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "landlinePhone"
+   },
+   {
+    "name": "contact_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactType"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_properties_representatives",
+  "module": "service",
+  "description": "Create a Customer Representative with propertyId. (POST /v1/properties/{id}/representatives; service)",
+  "method": "POST",
+  "path": "/v1/properties/{id}/representatives",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "is_do_not_call",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isDoNotCall"
+   },
+   {
+    "name": "is_email_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isEmailOptOut"
+   },
+   {
+    "name": "is_sms_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isSmsOptOut"
+   },
+   {
+    "name": "salutation",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "firstName"
+   },
+   {
+    "name": "last_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "lastName"
+   },
+   {
+    "name": "middle_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "middleName"
+   },
+   {
+    "name": "nick_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "nickName"
+   },
+   {
+    "name": "profile_picture_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "profilePictureUrl"
+   },
+   {
+    "name": "user_title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "userTitle"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "cell_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "cellPhone"
+   },
+   {
+    "name": "contact_role",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactRole"
+   },
+   {
+    "name": "best_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bestContact"
+   },
+   {
+    "name": "landline_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "landlinePhone"
+   },
+   {
+    "name": "contact_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactType"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_properties_representatives",
+  "module": "service",
+  "description": "Update Customer Representative through property with representativeId. (PUT /v1/properties/{id}/representatives/{representative_id}; service)",
+  "method": "PUT",
+  "path": "/v1/properties/{id}/representatives/{representative_id}",
+  "params": [
+   {
+    "name": "representative_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "is_do_not_call",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isDoNotCall"
+   },
+   {
+    "name": "is_email_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isEmailOptOut"
+   },
+   {
+    "name": "is_sms_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isSmsOptOut"
+   },
+   {
+    "name": "salutation",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "firstName"
+   },
+   {
+    "name": "last_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "lastName"
+   },
+   {
+    "name": "middle_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "middleName"
+   },
+   {
+    "name": "nick_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "nickName"
+   },
+   {
+    "name": "profile_picture_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "profilePictureUrl"
+   },
+   {
+    "name": "user_title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "userTitle"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "cell_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "cellPhone"
+   },
+   {
+    "name": "contact_role",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactRole"
+   },
+   {
+    "name": "best_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bestContact"
+   },
+   {
+    "name": "landline_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "landlinePhone"
+   },
+   {
+    "name": "contact_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactType"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_customers_representatives",
+  "module": "service",
+  "description": "Update Representative by representativeId at Customer Level. (PUT /v1/customers/{id}/representatives/{representative_id}; service)",
+  "method": "PUT",
+  "path": "/v1/customers/{id}/representatives/{representative_id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "representative_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "is_do_not_call",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isDoNotCall"
+   },
+   {
+    "name": "is_email_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isEmailOptOut"
+   },
+   {
+    "name": "is_sms_opt_out",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isSmsOptOut"
+   },
+   {
+    "name": "salutation",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "first_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "firstName"
+   },
+   {
+    "name": "last_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "lastName"
+   },
+   {
+    "name": "middle_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "middleName"
+   },
+   {
+    "name": "nick_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "nickName"
+   },
+   {
+    "name": "profile_picture_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "profilePictureUrl"
+   },
+   {
+    "name": "user_title",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "userTitle"
+   },
+   {
+    "name": "email",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "cell_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "cellPhone"
+   },
+   {
+    "name": "contact_role",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactRole"
+   },
+   {
+    "name": "best_contact",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bestContact"
+   },
+   {
+    "name": "landline_phone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "landlinePhone"
+   },
+   {
+    "name": "contact_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "contactType"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_sales_tax",
+  "module": "service",
+  "description": "Create Sales Tax. (POST /v1/sales-tax; service)",
+  "method": "POST",
+  "path": "/v1/sales-tax",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxRate"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "AP",
+     "AR",
+     "None"
+    ],
+    "api_name": "accountType"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "county",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_classes",
+  "module": "service",
+  "description": "Sync Classes. (POST /v1/classes; service)",
+  "method": "POST",
+  "path": "/v1/classes",
+  "params": [
+   {
+    "name": "classes",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_sales_tax",
+  "module": "service",
+  "description": "Update Sales Tax By Tax ID. (PUT /v1/sales-tax/{id}; service)",
+  "method": "PUT",
+  "path": "/v1/sales-tax/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxRate"
+   },
+   {
+    "name": "account_type",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "AP",
+     "AR",
+     "None"
+    ],
+    "api_name": "accountType"
+   },
+   {
+    "name": "city",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "state",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "county",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_application",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingApplication"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_sales_tax",
+  "module": "service",
+  "description": "Get Sales Tax by ID. (GET /v1/sales-tax/{id}; service)",
+  "method": "GET",
+  "path": "/v1/sales-tax/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_adjustments_line_items",
+  "module": "service",
+  "description": "Get Adjustment Item by adjusmentItemId at Adjustment Level. (GET /v1/adjustments/{adjustmentId}/line-items/{adjustmentItemId}; service)",
+  "method": "GET",
+  "path": "/v1/adjustments/{adjustmentId}/line-items/{adjustmentItemId}",
+  "params": [
+   {
+    "name": "adjustment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentId"
+   },
+   {
+    "name": "adjustment_item_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentItemId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_adjustments_line_items",
+  "module": "service",
+  "description": "Update Adjustment Items. (PUT /v1/adjustments/{adjustmentId}/line-items/{adjustmentItemId}; service)",
+  "method": "PUT",
+  "path": "/v1/adjustments/{adjustmentId}/line-items/{adjustmentItemId}",
+  "params": [
+   {
+    "name": "adjustment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentId"
+   },
+   {
+    "name": "adjustment_item_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentItemId"
+   },
+   {
+    "name": "id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   },
+   {
+    "name": "ledger_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ledgerAccountId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_adjustments_line_items",
+  "module": "service",
+  "description": "Get Adjustment Items List by adjustmentId. (GET /v1/adjustments/{adjustmentId}/line-items; service)",
+  "method": "GET",
+  "path": "/v1/adjustments/{adjustmentId}/line-items",
+  "params": [
+   {
+    "name": "adjustment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_adjustments_line_items",
+  "module": "service",
+  "description": "Create new Adjustment Item. (POST /v1/adjustments/{adjustmentId}/line-items; service)",
+  "method": "POST",
+  "path": "/v1/adjustments/{adjustmentId}/line-items",
+  "params": [
+   {
+    "name": "adjustment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   },
+   {
+    "name": "ledger_account_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ledgerAccountId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "revenue_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "revenueTypeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_classes",
+  "module": "service",
+  "description": "Get Class by ID. (GET /v1/classes/{classId}; service)",
+  "method": "GET",
+  "path": "/v1/classes/{classId}",
+  "params": [
+   {
+    "name": "class_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "classId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_util",
+  "module": "service",
+  "description": "Get Entity ID by accountingRefId. (GET /v1/util/{entity}/{accountingRefId}; service)",
+  "method": "GET",
+  "path": "/v1/util/{entity}/{accountingRefId}",
+  "params": [
+   {
+    "name": "accounting_ref_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "entity",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_adjustments",
+  "module": "service",
+  "description": "Get Adjustment by ID. (GET /v1/adjustments/{adjustmentId}; service)",
+  "method": "GET",
+  "path": "/v1/adjustments/{adjustmentId}",
+  "params": [
+   {
+    "name": "include_line_items",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "adjustment_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "adjustmentId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_tax_codes",
+  "module": "service",
+  "description": "Get Tax Codes List. (GET /v1/tax-codes; service)",
+  "method": "GET",
+  "path": "/v1/tax-codes",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_tax_codes",
+  "module": "service",
+  "description": "Create Tax Code. (POST /v1/tax-codes; service)",
+  "method": "POST",
+  "path": "/v1/tax-codes",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_version",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingVersion"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "sales_tax_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "salesTaxRates"
+   },
+   {
+    "name": "purchase_tax_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseTaxRates"
+   },
+   {
+    "name": "effective_purchase_tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectivePurchaseTaxRate"
+   },
+   {
+    "name": "effective_sales_tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveSalesTaxRate"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_tax_codes",
+  "module": "service",
+  "description": "Get Tax Code By ID. (GET /v1/tax-codes/{id}; service)",
+  "method": "GET",
+  "path": "/v1/tax-codes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_tax_codes",
+  "module": "service",
+  "description": "Update Tax Code by ID. (PUT /v1/tax-codes/{id}; service)",
+  "method": "PUT",
+  "path": "/v1/tax-codes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accouting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accoutingRefId"
+   },
+   {
+    "name": "accounting_version",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingVersion"
+   },
+   {
+    "name": "is_active",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isActive"
+   },
+   {
+    "name": "sales_tax_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "salesTaxRates"
+   },
+   {
+    "name": "purchase_tax_rates",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "purchaseTaxRates"
+   },
+   {
+    "name": "effective_sales_tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectiveSalesTaxRate"
+   },
+   {
+    "name": "effective_purchase_tax_rate",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "effectivePurchaseTaxRate"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_visits",
+  "module": "service",
+  "description": "Get Visit by ID. (GET /v1/visits/{id}; service)",
+  "method": "GET",
+  "path": "/v1/visits/{id}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_visits",
+  "module": "service",
+  "description": "Update Visit. (PATCH /v1/visits/{id}; service)",
+  "method": "PATCH",
+  "path": "/v1/visits/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "prerequisites",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "minimum_duration",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "minimumDuration"
+   },
+   {
+    "name": "actual_duration",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "actualDuration"
+   },
+   {
+    "name": "scheduled_for",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "scheduledFor"
+   },
+   {
+    "name": "zone_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "zoneId"
+   },
+   {
+    "name": "primary_tech_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "primaryTechIds"
+   },
+   {
+    "name": "extra_tech_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "extraTechIds"
+   },
+   {
+    "name": "property_asset_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "propertyAssetIds"
+   },
+   {
+    "name": "form_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "formIds"
+   },
+   {
+    "name": "form_v3_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "formV3Ids"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_visits_action",
+  "module": "service",
+  "description": "Update Visit Status. (POST /v1/visits/{id}/action; service)",
+  "method": "POST",
+  "path": "/v1/visits/{id}/action",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "action",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_visits_notes",
+  "module": "service",
+  "description": "Add a note to a Visit. (POST /v1/visits/{id}/notes; service)",
+  "method": "POST",
+  "path": "/v1/visits/{id}/notes",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "subject",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "hide_from_technicians_on_mobile",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "hideFromTechniciansOnMobile"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_visits",
+  "module": "service",
+  "description": "Get Visits List. (GET /v1/visits; service)",
+  "method": "GET",
+  "path": "/v1/visits",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_visits",
+  "module": "service",
+  "description": "Create Visit. (POST /v1/visits; service)",
+  "method": "POST",
+  "path": "/v1/visits",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "zone_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "zoneId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "prerequisites",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "prerequisites_acknowledged",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "prerequisitesAcknowledged"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "primary_technician_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "primaryTechnicianId"
+   },
+   {
+    "name": "is_locked_scheduled_time",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isLockedScheduledTime"
+   },
+   {
+    "name": "extra_technician_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "extraTechnicianIds"
+   },
+   {
+    "name": "asset_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "assetIds"
+   },
+   {
+    "name": "form_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "formIds"
+   },
+   {
+    "name": "forms_v3_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "formsV3Ids"
+   },
+   {
+    "name": "visit_date_time",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "visitDateTime"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_representatives",
+  "module": "service",
+  "description": "Get Representative By ID. (GET /v1/representatives/{id}; service)",
+  "method": "GET",
+  "path": "/v1/representatives/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_util_tenant_settings",
+  "module": "service",
+  "description": "Get settings from Tenant or Company. (GET /v1/util/tenant-settings; service)",
+  "method": "GET",
+  "path": "/v1/util/tenant-settings",
+  "params": [
+   {
+    "name": "setting_key",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "settingKey"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_customers_our_representatives",
+  "module": "service",
+  "description": "Get Our Representatives List by customerId. (GET /v1/customers/{id}/our-representatives; service)",
+  "method": "GET",
+  "path": "/v1/customers/{id}/our-representatives",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_inventory_products",
+  "module": "service",
+  "description": "Get Inventory Product List. (GET /v1/inventory-products; service)",
+  "method": "GET",
+  "path": "/v1/inventory-products",
+  "params": [
+   {
+    "name": "product_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productId"
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_inventory_products",
+  "module": "service",
+  "description": "Create Inventory Product. (POST /v1/inventory-products; service)",
+  "method": "POST",
+  "path": "/v1/inventory-products",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "accounting_ref_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingRefId"
+   },
+   {
+    "name": "accounting_version",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingVersion"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_inventory_products",
+  "module": "service",
+  "description": "Get Inventory Product by ID. (GET /v1/inventory-products/{id}; service)",
+  "method": "GET",
+  "path": "/v1/inventory-products/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_inventory_products",
+  "module": "service",
+  "description": "Update Inventory Product by ID. (PUT /v1/inventory-products/{id}; service)",
+  "method": "PUT",
+  "path": "/v1/inventory-products/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "code",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sync_status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "syncStatus"
+   },
+   {
+    "name": "accounting_version",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingVersion"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_tenants",
+  "module": "service",
+  "description": "Get Tenant by ID. (GET /v1/tenants/{tenantId}; service)",
+  "method": "GET",
+  "path": "/v1/tenants/{tenantId}",
+  "params": [
+   {
+    "name": "tenant_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "tenantId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_customer_property_history_active_customers_by_prope",
+  "module": "service",
+  "description": "Get Property History By PropertyId. (GET /v2/customer-property-history/active-customers-by-property-id/{propertyId}; service)",
+  "method": "GET",
+  "path": "/v2/customer-property-history/active-customers-by-property-id/{propertyId}",
+  "params": [
+   {
+    "name": "property_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "propertyId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_jobs",
+  "module": "service",
+  "description": "Get Jobs List. (GET /v1/jobs; service)",
+  "method": "GET",
+  "path": "/v1/jobs",
+  "params": [
+   {
+    "name": "job_number",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_jobs",
+  "module": "service",
+  "description": "Create a Job. (POST /v1/jobs; service)",
+  "method": "POST",
+  "path": "/v1/jobs",
+  "params": [
+   {
+    "name": "customer_property_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "custom_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customIdentifier"
+   },
+   {
+    "name": "job_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobTypeId"
+   },
+   {
+    "name": "owner_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerId"
+   },
+   {
+    "name": "account_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountManagerId"
+   },
+   {
+    "name": "sold_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "soldById"
+   },
+   {
+    "name": "preferred_technician_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "preferredTechnicianId"
+   },
+   {
+    "name": "labour_rate_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "labourRateGroupId"
+   },
+   {
+    "name": "department_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "departmentIds"
+   },
+   {
+    "name": "issue_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "issueDescription"
+   },
+   {
+    "name": "service_channel_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serviceChannelDescription"
+   },
+   {
+    "name": "priority",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "detailed_job_costing_enabled",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "detailedJobCostingEnabled"
+   },
+   {
+    "name": "certified_payroll",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "certifiedPayroll"
+   },
+   {
+    "name": "total_budgeted_hours",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalBudgetedHours"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingRecipientId"
+   },
+   {
+    "name": "authorized_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "authorizedById"
+   },
+   {
+    "name": "customer_rep_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerRepId"
+   },
+   {
+    "name": "customer_provided_ponumber",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerProvidedPONumber"
+   },
+   {
+    "name": "customer_provided_wonumber",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerProvidedWONumber"
+   },
+   {
+    "name": "amount_pre_tax_quoted",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountPreTaxQuoted"
+   },
+   {
+    "name": "tax_amount_quoted",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountQuoted"
+   },
+   {
+    "name": "amount_not_to_exceed",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountNotToExceed"
+   },
+   {
+    "name": "cost_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "costAmount"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "accounting_job_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingJobNumber"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Open",
+     "In Progress",
+     "On Hold",
+     "Canceled",
+     "Complete"
+    ]
+   },
+   {
+    "name": "blanket_poid",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "blanketPOId"
+   },
+   {
+    "name": "closeout_report",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "closeoutReport"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_jobs",
+  "module": "service",
+  "description": "Get Job by Job ID. (GET /v1/jobs/{jobId}; service)",
+  "method": "GET",
+  "path": "/v1/jobs/{jobId}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_jobs",
+  "module": "service",
+  "description": "Update Job by ID. (PUT /v1/jobs/{jobId}; service)",
+  "method": "PUT",
+  "path": "/v1/jobs/{jobId}",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "customer_property_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "job_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobTypeId"
+   },
+   {
+    "name": "owner_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerId"
+   },
+   {
+    "name": "account_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountManagerId"
+   },
+   {
+    "name": "sold_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "soldById"
+   },
+   {
+    "name": "preferred_technician_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "preferredTechnicianId"
+   },
+   {
+    "name": "labour_rate_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "labourRateGroupId"
+   },
+   {
+    "name": "department_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "departmentIds"
+   },
+   {
+    "name": "issue_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "issueDescription"
+   },
+   {
+    "name": "service_channel_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serviceChannelDescription"
+   },
+   {
+    "name": "priority",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "detailed_job_costing_enabled",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "detailedJobCostingEnabled"
+   },
+   {
+    "name": "certified_payroll",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "certifiedPayroll"
+   },
+   {
+    "name": "total_budgeted_hours",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "totalBudgetedHours"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingRecipientId"
+   },
+   {
+    "name": "authorized_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "authorizedById"
+   },
+   {
+    "name": "customer_rep_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerRepId"
+   },
+   {
+    "name": "customer_provided_ponumber",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerProvidedPONumber"
+   },
+   {
+    "name": "customer_provided_wonumber",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerProvidedWONumber"
+   },
+   {
+    "name": "amount_pre_tax_quoted",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountPreTaxQuoted"
+   },
+   {
+    "name": "tax_amount_quoted",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "taxAmountQuoted"
+   },
+   {
+    "name": "amount_not_to_exceed",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "amountNotToExceed"
+   },
+   {
+    "name": "cost_amount",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "costAmount"
+   },
+   {
+    "name": "is_use_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isUseTaxable"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "accounting_job_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountingJobNumber"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "status",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "enum": [
+     "Open",
+     "In Progress",
+     "On Hold",
+     "Canceled",
+     "Complete"
+    ]
+   },
+   {
+    "name": "blanket_poid",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "blanketPOId"
+   },
+   {
+    "name": "closeout_report",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "closeoutReport"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_jobs_tasks",
+  "module": "service",
+  "description": "Get all tasks on a Job. (GET /v1/jobs/{jobId}/tasks; service)",
+  "method": "GET",
+  "path": "/v1/jobs/{jobId}/tasks",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_jobs_tasks",
+  "module": "service",
+  "description": "Create task in Job. (POST /v1/jobs/{jobId}/tasks; service)",
+  "method": "POST",
+  "path": "/v1/jobs/{jobId}/tasks",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "task_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "taskEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_jobs_notes",
+  "module": "service",
+  "description": "Add a note to a Job. (POST /v1/jobs/{jobId}/notes; service)",
+  "method": "POST",
+  "path": "/v1/jobs/{jobId}/notes",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "subject",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "hide_from_technicians_on_mobile",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "hideFromTechniciansOnMobile"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_jobs_tags",
+  "module": "service",
+  "description": "Assign Job Tag to Job. (POST /v1/jobs/{jobId}/tags; service)",
+  "method": "POST",
+  "path": "/v1/jobs/{jobId}/tags",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "job_tag_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobTagId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_jobs_tags",
+  "module": "service",
+  "description": "Remove Job Tag from Job. (DELETE /v1/jobs/{jobId}/tags/{tagId}; service)",
+  "method": "DELETE",
+  "path": "/v1/jobs/{jobId}/tags/{tagId}",
+  "params": [
+   {
+    "name": "job_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "tag_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "tagId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_list_job_types",
+  "module": "service",
+  "description": "List Job Types by Tenant ID. (GET /v1/job-types; service)",
+  "method": "GET",
+  "path": "/v1/job-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_job_types",
+  "module": "service",
+  "description": "Get Job Type by ID. (GET /v1/job-types/{jobTypeId}; service)",
+  "method": "GET",
+  "path": "/v1/job-types/{jobTypeId}",
+  "params": [
+   {
+    "name": "job_type_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobTypeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_settings_custom_fields_job_tags",
+  "module": "service",
+  "description": "Get Job Tags. (GET /v1/settings/custom-fields/job-tags; service)",
+  "method": "GET",
+  "path": "/v1/settings/custom-fields/job-tags",
+  "params": [],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_settings_custom_fields_job_tags",
+  "module": "service",
+  "description": "Create Job Tag. (POST /v1/settings/custom-fields/job-tags; service)",
+  "method": "POST",
+  "path": "/v1/settings/custom-fields/job-tags",
+  "params": [
+   {
+    "name": "tag_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "tagName"
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "color",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   },
+   {
+    "name": "show_on_mobile",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "showOnMobile"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_settings_custom_fields_job_tags",
+  "module": "service",
+  "description": "Get Job Tag by ID. (GET /v1/settings/custom-fields/job-tags/{tagId}; service)",
+  "method": "GET",
+  "path": "/v1/settings/custom-fields/job-tags/{tagId}",
+  "params": [
+   {
+    "name": "tag_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "tagId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_tasks",
+  "module": "service",
+  "description": "Get task by ID. (GET /v1/tasks/{taskId}; service)",
+  "method": "GET",
+  "path": "/v1/tasks/{taskId}",
+  "params": [
+   {
+    "name": "task_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_tasks",
+  "module": "service",
+  "description": "Update task by ID. (PATCH /v1/tasks/{taskId}; service)",
+  "method": "PATCH",
+  "path": "/v1/tasks/{taskId}",
+  "params": [
+   {
+    "name": "task_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "form_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "formIds"
+   },
+   {
+    "name": "task_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "taskEntries"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_tasks",
+  "module": "service",
+  "description": "Delete task by ID. (DELETE /v1/tasks/{taskId}; service)",
+  "method": "DELETE",
+  "path": "/v1/tasks/{taskId}",
+  "params": [
+   {
+    "name": "task_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_create_tasks_complete",
+  "module": "service",
+  "description": "Complete task by ID. (POST /v1/tasks/{taskId}/complete; service)",
+  "method": "POST",
+  "path": "/v1/tasks/{taskId}/complete",
+  "params": [
+   {
+    "name": "task_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_tasks_reopen",
+  "module": "service",
+  "description": "Reopen task by ID. (POST /v1/tasks/{taskId}/reopen; service)",
+  "method": "POST",
+  "path": "/v1/tasks/{taskId}/reopen",
+  "params": [
+   {
+    "name": "task_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "taskId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_cost_codes",
+  "module": "service",
+  "description": "Get Cost Codes List. (GET /v1/cost-codes; service)",
+  "method": "GET",
+  "path": "/v1/cost-codes",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_cost_codes",
+  "module": "service",
+  "description": "Get Cost Code by ID. (GET /v1/cost-codes/{costCodeId}; service)",
+  "method": "GET",
+  "path": "/v1/cost-codes/{costCodeId}",
+  "params": [
+   {
+    "name": "cost_code_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "costCodeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_cost_types",
+  "module": "service",
+  "description": "Get Cost Types List. (GET /v1/cost-types; service)",
+  "method": "GET",
+  "path": "/v1/cost-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_cost_types",
+  "module": "service",
+  "description": "Get Cost Type by ID. (GET /v1/cost-types/{costTypeId}; service)",
+  "method": "GET",
+  "path": "/v1/cost-types/{costTypeId}",
+  "params": [
+   {
+    "name": "cost_type_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "costTypeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_form_results",
+  "module": "service",
+  "description": "List Form Results. (GET /v1/form-results; service)",
+  "method": "GET",
+  "path": "/v1/form-results",
+  "params": [
+   {
+    "name": "visit_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "task_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "status",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_form_results",
+  "module": "service",
+  "description": "Get Form Result by ID. (GET /v1/form-results/{id}; service)",
+  "method": "GET",
+  "path": "/v1/form-results/{id}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_tech_reports",
+  "module": "service",
+  "description": "List Tech Reports. (GET /v1/tech-reports; service)",
+  "method": "GET",
+  "path": "/v1/tech-reports",
+  "params": [
+   {
+    "name": "visit_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_tech_reports",
+  "module": "service",
+  "description": "Get Tech Report by Visit ID. (GET /v1/tech-reports/{visitId}; service)",
+  "method": "GET",
+  "path": "/v1/tech-reports/{visitId}",
+  "params": [
+   {
+    "name": "visit_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "visitId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

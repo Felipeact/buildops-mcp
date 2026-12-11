@@ -1,0 +1,1706 @@
+[
+ {
+  "name": "buildops_get_quotes",
+  "module": "sales-crm",
+  "description": "Get Quote by ID. (GET /v1/quotes/{id}; sales-crm)",
+  "method": "GET",
+  "path": "/v1/quotes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_quotes",
+  "module": "sales-crm",
+  "description": "Update a Quote. (PATCH /v1/quotes/{id}; sales-crm)",
+  "method": "PATCH",
+  "path": "/v1/quotes/{id}",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "version_label",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "versionLabel"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "issue_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "issueDescription"
+   },
+   {
+    "name": "scope_of_work",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "scopeOfWork"
+   },
+   {
+    "name": "customer_po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPoNumber"
+   },
+   {
+    "name": "bill_to",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billTo"
+   },
+   {
+    "name": "owner_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerId"
+   },
+   {
+    "name": "account_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountManagerId"
+   },
+   {
+    "name": "sales_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "salesById"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "job_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobTypeId"
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "property_rep_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyRepId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "billing_recipient_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingRecipientId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "blanket_poid",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "blanketPOId"
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "expiration_length",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "expirationLength"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_add_to_job",
+  "module": "sales-crm",
+  "description": "Add a Quote to a Job. (POST /v1/quotes/{id}/add-to-job; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{id}/add-to-job",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "jobId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_create_job",
+  "module": "sales-crm",
+  "description": "Create a Job from a Quote. (POST /v1/quotes/{id}/create-job; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{id}/create-job",
+  "params": [
+   {
+    "name": "id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "job_custom_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCustomIdentifier"
+   },
+   {
+    "name": "send_customer_messages",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "sendCustomerMessages"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_mark_as_sent",
+  "module": "sales-crm",
+  "description": "Mark a Quote as Sent. (POST /v1/quotes/{quoteId}/mark-as-sent; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{quoteId}/mark-as-sent",
+  "params": [
+   {
+    "name": "quote_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_reject",
+  "module": "sales-crm",
+  "description": "Reject a Quote. (POST /v1/quotes/{quoteId}/reject; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{quoteId}/reject",
+  "params": [
+   {
+    "name": "quote_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_cancel",
+  "module": "sales-crm",
+  "description": "Cancel a Quote. (POST /v1/quotes/{quoteId}/cancel; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{quoteId}/cancel",
+  "params": [
+   {
+    "name": "quote_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_quotes_approve",
+  "module": "sales-crm",
+  "description": "Approve a Quote. (POST /v1/quotes/{quoteId}/approve; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes/{quoteId}/approve",
+  "params": [
+   {
+    "name": "quote_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPoNumber"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_quotes",
+  "module": "sales-crm",
+  "description": "List Quotes. (GET /v1/quotes; sales-crm)",
+  "method": "GET",
+  "path": "/v1/quotes",
+  "params": [
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quote_number",
+    "where": "query",
+    "type": "integer",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_quotes",
+  "module": "sales-crm",
+  "description": "Create a Quote. (POST /v1/quotes; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quotes",
+  "params": [
+   {
+    "name": "property_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyId"
+   },
+   {
+    "name": "department_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "departmentId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "issue_description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "issueDescription"
+   },
+   {
+    "name": "expiration_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "expirationDate"
+   },
+   {
+    "name": "version_label",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "versionLabel"
+   },
+   {
+    "name": "owner_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerId"
+   },
+   {
+    "name": "account_manager_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "accountManagerId"
+   },
+   {
+    "name": "sales_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "salesById"
+   },
+   {
+    "name": "service_agreement_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serviceAgreementId"
+   },
+   {
+    "name": "customer_po_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "customerPoNumber"
+   },
+   {
+    "name": "blanket_poid",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "blanketPOId"
+   },
+   {
+    "name": "billing_customer_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingCustomerId"
+   },
+   {
+    "name": "price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "priceBookId"
+   },
+   {
+    "name": "material_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "materialPriceBookId"
+   },
+   {
+    "name": "labor_price_book_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "laborPriceBookId"
+   },
+   {
+    "name": "due_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "dueDate"
+   },
+   {
+    "name": "expiration_length",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "expirationLength"
+   },
+   {
+    "name": "job_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobTypeId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "ordered_by_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "orderedById"
+   },
+   {
+    "name": "property_rep_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyRepId"
+   },
+   {
+    "name": "tax_rate_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxRateId"
+   },
+   {
+    "name": "scope_of_work",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "scopeOfWork"
+   },
+   {
+    "name": "service_zone_ids",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "serviceZoneIds"
+   },
+   {
+    "name": "items",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "discounts",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sections",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_quotes_line_items",
+  "module": "sales-crm",
+  "description": "Get Quote Line Items. (GET /v1/quotes/{quoteId}/line-items; sales-crm)",
+  "method": "GET",
+  "path": "/v1/quotes/{quoteId}/line-items",
+  "params": [
+   {
+    "name": "quote_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_quote_line_products",
+  "module": "sales-crm",
+  "description": "Add a Quote Product Line. (POST /v1/quote-line-products; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quote-line-products",
+  "params": [
+   {
+    "name": "quote_line_task_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteLineTaskId"
+   },
+   {
+    "name": "product_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_quote_line_products",
+  "module": "sales-crm",
+  "description": "Update a Quote Product Line. (PATCH /v1/quote-line-products/{productId}; sales-crm)",
+  "method": "PATCH",
+  "path": "/v1/quote-line-products/{productId}",
+  "params": [
+   {
+    "name": "product_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "markup_value",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "markupValue"
+   },
+   {
+    "name": "quantity",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_quote_line_products",
+  "module": "sales-crm",
+  "description": "Delete a Quote Product Line. (DELETE /v1/quote-line-products/{productId}; sales-crm)",
+  "method": "DELETE",
+  "path": "/v1/quote-line-products/{productId}",
+  "params": [
+   {
+    "name": "product_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "productId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_create_quote_line_labors",
+  "module": "sales-crm",
+  "description": "Add a Quote Labor Line. (POST /v1/quote-line-labors; sales-crm)",
+  "method": "POST",
+  "path": "/v1/quote-line-labors",
+  "params": [
+   {
+    "name": "quote_line_task_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteLineTaskId"
+   },
+   {
+    "name": "labour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "labourTypeId"
+   },
+   {
+    "name": "labour_rate_group_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "labourRateGroupId"
+   },
+   {
+    "name": "payroll_hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "payrollHourTypeId"
+   },
+   {
+    "name": "payroll_hours",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "payrollHours"
+   },
+   {
+    "name": "billing_hours",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "billingHours"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": true,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "billing_hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingHourTypeId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_update_quote_line_labors",
+  "module": "sales-crm",
+  "description": "Update a Quote Labor Line. (PATCH /v1/quote-line-labors/{laborId}; sales-crm)",
+  "method": "PATCH",
+  "path": "/v1/quote-line-labors/{laborId}",
+  "params": [
+   {
+    "name": "labor_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "laborId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "labour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "labourTypeId"
+   },
+   {
+    "name": "labour_rate_group_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "labourRateGroupId"
+   },
+   {
+    "name": "payroll_hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "payrollHourTypeId"
+   },
+   {
+    "name": "billing_hour_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "billingHourTypeId"
+   },
+   {
+    "name": "job_cost_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobCostTypeId"
+   },
+   {
+    "name": "cost_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "costCodeId"
+   },
+   {
+    "name": "payroll_hours",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "payrollHours"
+   },
+   {
+    "name": "billing_hours",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "billingHours"
+   },
+   {
+    "name": "unit_cost",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitCost"
+   },
+   {
+    "name": "unit_price",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "unitPrice"
+   },
+   {
+    "name": "markup",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "is_taxable",
+    "where": "body",
+    "type": "boolean",
+    "required": false,
+    "description": "",
+    "api_name": "isTaxable"
+   },
+   {
+    "name": "tax_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "taxCodeId"
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_delete_quote_line_labors",
+  "module": "sales-crm",
+  "description": "Delete a Quote Labor Line. (DELETE /v1/quote-line-labors/{laborId}; sales-crm)",
+  "method": "DELETE",
+  "path": "/v1/quote-line-labors/{laborId}",
+  "params": [
+   {
+    "name": "labor_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "laborId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "destructive"
+ },
+ {
+  "name": "buildops_update_quote_sections",
+  "module": "sales-crm",
+  "description": "Update a Quote Section. (PATCH /v1/quote-sections/{sectionId}; sales-crm)",
+  "method": "PATCH",
+  "path": "/v1/quote-sections/{sectionId}",
+  "params": [
+   {
+    "name": "section_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "sectionId"
+   },
+   {
+    "name": "version",
+    "where": "body",
+    "type": "integer",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "sort_order",
+    "where": "body",
+    "type": "integer",
+    "required": false,
+    "description": "",
+    "api_name": "sortOrder"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_recommendations",
+  "module": "sales-crm",
+  "description": "List Recommendations. (GET /v1/recommendations; sales-crm)",
+  "method": "GET",
+  "path": "/v1/recommendations",
+  "params": [
+   {
+    "name": "status",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quote_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "archived",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_recommendations",
+  "module": "sales-crm",
+  "description": "Create a Recommendation. (POST /v1/recommendations; sales-crm)",
+  "method": "POST",
+  "path": "/v1/recommendations",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   },
+   {
+    "name": "customer_property_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "description",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "note",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "priority",
+    "where": "body",
+    "type": "any",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "job_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "jobId"
+   },
+   {
+    "name": "visit_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "visitId"
+   },
+   {
+    "name": "departments",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "actions_needed",
+    "where": "body",
+    "type": "object",
+    "required": false,
+    "description": "",
+    "api_name": "actionsNeeded"
+   },
+   {
+    "name": "recommendation_items",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "recommendationItems"
+   },
+   {
+    "name": "labor_entries",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": "",
+    "api_name": "laborEntries"
+   },
+   {
+    "name": "attachments",
+    "where": "body",
+    "type": "array",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_recommendations",
+  "module": "sales-crm",
+  "description": "Get a Recommendation. (GET /v1/recommendations/{recommendationId}; sales-crm)",
+  "method": "GET",
+  "path": "/v1/recommendations/{recommendationId}",
+  "params": [
+   {
+    "name": "recommendation_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "recommendationId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_recommendations_link_to_quote",
+  "module": "sales-crm",
+  "description": "Link a Recommendation to a Quote. (POST /v1/recommendations/{recommendationId}/link-to-quote; sales-crm)",
+  "method": "POST",
+  "path": "/v1/recommendations/{recommendationId}/link-to-quote",
+  "params": [
+   {
+    "name": "recommendation_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "recommendationId"
+   },
+   {
+    "name": "quote_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteId"
+   },
+   {
+    "name": "quote_line_task_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "quoteLineTaskId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_opportunities",
+  "module": "sales-crm",
+  "description": "List Opportunities. (GET /v1/opportunities; sales-crm)",
+  "method": "GET",
+  "path": "/v1/opportunities",
+  "params": [
+   {
+    "name": "created_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "created_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "customer_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "owner_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "milestone_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "milestone_type",
+    "where": "query",
+    "type": "array",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "opportunity_type_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "quote_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "job_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_get_opportunities",
+  "module": "sales-crm",
+  "description": "Get an Opportunity. (GET /v1/opportunities/{opportunityId}; sales-crm)",
+  "method": "GET",
+  "path": "/v1/opportunities/{opportunityId}",
+  "params": [
+   {
+    "name": "opportunity_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "opportunityId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ }
+]

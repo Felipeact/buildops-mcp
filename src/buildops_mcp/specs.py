@@ -15,13 +15,13 @@ from .client import PaginationStyle
 from .scopes import Risk
 
 _TYPES: dict[str, Any] = {"string": str, "integer": int, "number": float, "boolean": bool,
-                          "array": list[Any], "object": dict[str, Any]}
+                          "array": list[Any], "object": dict[str, Any], "any": Any}
 
 
 class ParamSpec(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_]*$")
-    where: Literal["path", "query", "body"]
-    type: Literal["string", "integer", "number", "boolean", "array", "object"] = "string"
+    where: Literal["path", "query", "body", "body_root"]
+    type: Literal["string", "integer", "number", "boolean", "array", "object", "any"] = "string"
     required: bool = False
     description: str = ""
     enum: list[str] | None = None
@@ -45,6 +45,7 @@ class PaginationSpec(BaseModel):
 class EndpointSpec(BaseModel):
     name: str = Field(pattern=r"^buildops_[a-z0-9_]+$")
     description: str
+    module: str = "general"
     method: Literal["GET", "POST", "PUT", "PATCH", "DELETE"]
     path: str
     risk: Risk | None = None  # derived from method if omitted (GET=read, DELETE=destructive)
@@ -65,6 +66,8 @@ class EndpointSpec(BaseModel):
             kw: dict[str, Any] = {"description": p.description}
             if p.type == "string" and not p.enum and p.max_length:
                 kw["max_length"] = p.max_length
+            if p.type == "array":
+                kw["max_length"] = 1000  # bound bulk payload size
             if p.minimum is not None:
                 kw["ge"] = p.minimum
             if p.maximum is not None:
@@ -76,12 +79,14 @@ class EndpointSpec(BaseModel):
             fields["max_items"] = (int | None, Field(None, ge=1, le=5000, description="Cap on returned records."))
         return create_model(self.name + "_input", __config__=ConfigDict(extra="forbid"), **fields)
 
-    def split_args(self, args: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    def split_args(self, args: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], Any]:
         path, query, body = {}, {}, {}
         for p in self.params:
             v = args.get(p.name)
             if v is None:
                 continue
+            if p.where == "body_root":
+                return path, query, v  # whole body is the array/value itself
             wire = p.api_name or p.name
             {"path": path, "query": query, "body": body}[p.where][wire] = v
         return path, query, body

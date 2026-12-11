@@ -47,6 +47,8 @@ class Gateway:
 
     def _enabled(self, sp: EndpointSpec) -> bool:
         r = sp.effective_risk
+        if self.s.enabled_modules and sp.module not in self.s.enabled_modules:
+            return False
         return r is Risk.READ or (r is Risk.WRITE and self.s.enable_writes) or \
             (r is Risk.DESTRUCTIVE and self.s.enable_destructive)
 
