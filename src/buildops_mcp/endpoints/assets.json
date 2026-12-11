@@ -1,0 +1,560 @@
+[
+ {
+  "name": "buildops_list_asset_makes",
+  "module": "assets",
+  "description": "Get list of asset makes. (GET /v1/asset-makes; assets)",
+  "method": "GET",
+  "path": "/v1/asset-makes",
+  "params": [
+   {
+    "name": "include_archived",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_asset_makes",
+  "module": "assets",
+  "description": "Create asset make. (POST /v1/asset-makes; assets)",
+  "method": "POST",
+  "path": "/v1/asset-makes",
+  "params": [
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_asset_makes",
+  "module": "assets",
+  "description": "Get asset make. (GET /v1/asset-makes/{makeId}; assets)",
+  "method": "GET",
+  "path": "/v1/asset-makes/{makeId}",
+  "params": [
+   {
+    "name": "make_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "makeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_asset_makes",
+  "module": "assets",
+  "description": "Update asset make. (PATCH /v1/asset-makes/{makeId}; assets)",
+  "method": "PATCH",
+  "path": "/v1/asset-makes/{makeId}",
+  "params": [
+   {
+    "name": "make_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "makeId"
+   },
+   {
+    "name": "name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_asset_makes_archive",
+  "module": "assets",
+  "description": "Archive asset make. (POST /v1/asset-makes/{makeId}/archive; assets)",
+  "method": "POST",
+  "path": "/v1/asset-makes/{makeId}/archive",
+  "params": [
+   {
+    "name": "make_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "makeId"
+   },
+   {
+    "name": "replacement_make_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "replacementMakeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_create_asset_makes_unarchive",
+  "module": "assets",
+  "description": "Unarchive asset make. (POST /v1/asset-makes/{makeId}/unarchive; assets)",
+  "method": "POST",
+  "path": "/v1/asset-makes/{makeId}/unarchive",
+  "params": [
+   {
+    "name": "make_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "makeId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_list_asset_types",
+  "module": "assets",
+  "description": "Get Asset Types List by tenantId. (GET /v1/asset-types; assets)",
+  "method": "GET",
+  "path": "/v1/asset-types",
+  "params": [],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_list_assets",
+  "module": "assets",
+  "description": "Get Property Assets List By tenantId. (GET /v1/assets; assets)",
+  "method": "GET",
+  "path": "/v1/assets",
+  "params": [
+   {
+    "name": "property_id",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "include_inactive",
+    "where": "query",
+    "type": "boolean",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_start",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "last_updated_end",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   }
+  ],
+  "pagination": {
+   "style": "page",
+   "page_param": "page",
+   "size_param": "page_size",
+   "page_size": 50,
+   "items_key": "items"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_create_assets",
+  "module": "assets",
+  "description": "Create property asset. (POST /v1/assets; assets)",
+  "method": "POST",
+  "path": "/v1/assets",
+  "params": [
+   {
+    "name": "asset_name",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "assetName"
+   },
+   {
+    "name": "asset_type_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "assetTypeId"
+   },
+   {
+    "name": "make_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "makeId"
+   },
+   {
+    "name": "customer_property_id",
+    "where": "body",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "customerPropertyId"
+   },
+   {
+    "name": "model_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "modelNumber"
+   },
+   {
+    "name": "serial_no",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serialNo"
+   },
+   {
+    "name": "install_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "installDate"
+   },
+   {
+    "name": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "property_zone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyZone"
+   },
+   {
+    "name": "owner_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerIdentifier"
+   },
+   {
+    "name": "internal_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "internalIdentifier"
+   },
+   {
+    "name": "life_expectancy_in_years",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "lifeExpectancyInYears"
+   },
+   {
+    "name": "weight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "qr_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "qrCodeId"
+   },
+   {
+    "name": "bar_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "barCodeId"
+   },
+   {
+    "name": "image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "imageUrl"
+   },
+   {
+    "name": "name_plate_image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "namePlateImageUrl"
+   },
+   {
+    "name": "manufactured_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "manufacturedDate"
+   },
+   {
+    "name": "bluon_asset_model",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bluonAssetModel"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ },
+ {
+  "name": "buildops_get_assets",
+  "module": "assets",
+  "description": "Get property asset. (GET /v1/assets/{assetId}; assets)",
+  "method": "GET",
+  "path": "/v1/assets/{assetId}",
+  "params": [
+   {
+    "name": "include",
+    "where": "query",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "asset_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "assetId"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "read"
+ },
+ {
+  "name": "buildops_update_assets",
+  "module": "assets",
+  "description": "Update property asset. (PATCH /v1/assets/{assetId}; assets)",
+  "method": "PATCH",
+  "path": "/v1/assets/{assetId}",
+  "params": [
+   {
+    "name": "asset_id",
+    "where": "path",
+    "type": "string",
+    "required": true,
+    "description": "",
+    "api_name": "assetId"
+   },
+   {
+    "name": "asset_name",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetName"
+   },
+   {
+    "name": "asset_type_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "assetTypeId"
+   },
+   {
+    "name": "make_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "makeId"
+   },
+   {
+    "name": "model_number",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "modelNumber"
+   },
+   {
+    "name": "serial_no",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "serialNo"
+   },
+   {
+    "name": "install_date",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "installDate"
+   },
+   {
+    "name": "location",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "property_zone",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "propertyZone"
+   },
+   {
+    "name": "owner_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "ownerIdentifier"
+   },
+   {
+    "name": "internal_identifier",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "internalIdentifier"
+   },
+   {
+    "name": "life_expectancy_in_years",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": "",
+    "api_name": "lifeExpectancyInYears"
+   },
+   {
+    "name": "weight",
+    "where": "body",
+    "type": "number",
+    "required": false,
+    "description": ""
+   },
+   {
+    "name": "qr_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "qrCodeId"
+   },
+   {
+    "name": "bar_code_id",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "barCodeId"
+   },
+   {
+    "name": "image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "imageUrl"
+   },
+   {
+    "name": "name_plate_image_url",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "namePlateImageUrl"
+   },
+   {
+    "name": "manufactured_date",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "manufacturedDate"
+   },
+   {
+    "name": "bluon_asset_model",
+    "where": "body",
+    "type": "string",
+    "required": false,
+    "description": "",
+    "api_name": "bluonAssetModel"
+   }
+  ],
+  "pagination": {
+   "style": "none"
+  },
+  "risk": "write"
+ }
+]
